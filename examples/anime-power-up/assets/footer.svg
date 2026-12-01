@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" width="1200" height="270" role="img" aria-label="Green dragon footer: Thanks for visiting, keep training!">
+<style>
+  .dragon{animation:bob 4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-8px)}}
+  .belly{animation:slide 1.6s linear infinite}@keyframes slide{to{stroke-dashoffset:-36}}
+  .fins{animation:slide 1.6s linear infinite}
+  .wh1{transform-origin:80px 0;animation:wh 2s ease-in-out infinite alternate}
+  .wh2{transform-origin:72px 10px;animation:wh 2.6s ease-in-out infinite alternate-reverse}
+  @keyframes wh{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+  .eye{animation:eye 3s infinite}@keyframes eye{0%,100%{opacity:1}50%{opacity:.5}}
+  .cl{animation:cl 20s ease-in-out infinite alternate}@keyframes cl{to{transform:translateX(30px)}}
+</style>
+<defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBE0"/><stop offset=".5" stop-color="#FFD700"/><stop offset="1" stop-color="#FF7A00"/></linearGradient></defs>
+<g class="cl"><g transform="translate(180 50) scale(1)" fill="#9fb3c8" opacity=".35"><ellipse rx="60" ry="14"/><ellipse cx="-24" cy="-8" rx="30" ry="14"/><ellipse cx="22" cy="-10" rx="34" ry="16"/></g><g transform="translate(640 230) scale(1.3)" fill="#9fb3c8" opacity=".35"><ellipse rx="60" ry="14"/><ellipse cx="-24" cy="-8" rx="30" ry="14"/><ellipse cx="22" cy="-10" rx="34" ry="16"/></g><g transform="translate(1080 230) scale(0.9)" fill="#9fb3c8" opacity=".35"><ellipse rx="60" ry="14"/><ellipse cx="-24" cy="-8" rx="30" ry="14"/><ellipse cx="22" cy="-10" rx="34" ry="16"/></g><g transform="translate(470 40) scale(0.8)" fill="#9fb3c8" opacity=".35"><ellipse rx="60" ry="14"/><ellipse cx="-24" cy="-8" rx="30" ry="14"/><ellipse cx="22" cy="-10" rx="34" ry="16"/></g></g>
+<g class="dragon">
+  <g transform="translate(300 150) scale(1 1)"><path d="M0,0 L-10,32 L-22,38 M-10,32 L-8,44 M-10,32 L2,40" fill="none" stroke="#0b2a17" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,0 L-10,32 L-22,38 M-10,32 L-8,44 M-10,32 L2,40" fill="none" stroke="#3FA66B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(560 150) scale(-1 1)"><path d="M0,0 L-10,32 L-22,38 M-10,32 L-8,44 M-10,32 L2,40" fill="none" stroke="#0b2a17" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,0 L-10,32 L-22,38 M-10,32 L-8,44 M-10,32 L2,40" fill="none" stroke="#3FA66B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(820 150) scale(1 1)"><path d="M0,0 L-10,32 L-22,38 M-10,32 L-8,44 M-10,32 L2,40" fill="none" stroke="#0b2a17" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,0 L-10,32 L-22,38 M-10,32 L-8,44 M-10,32 L2,40" fill="none" stroke="#3FA66B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path class="fins" d="M60,140 C140,60 220,60 300,140 S480,220 560,140 S740,60 820,140 S960,200 1010,120" fill="none" stroke="#D32F2F" stroke-width="56" stroke-dasharray="6 30" stroke-linecap="butt"/>
+  <path d="M60,140 C140,60 220,60 300,140 S480,220 560,140 S740,60 820,140 S960,200 1010,120" fill="none" stroke="#000" stroke-width="44" stroke-linecap="round"/>
+  <path d="M60,140 C140,60 220,60 300,140 S480,220 560,140 S740,60 820,140 S960,200 1010,120" fill="none" stroke="#2E8B57" stroke-width="35" stroke-linecap="round"/>
+  <path d="M60,140 C140,60 220,60 300,140 S480,220 560,140 S740,60 820,140 S960,200 1010,120" fill="none" stroke="#1F6B42" stroke-width="12" stroke-linecap="round" transform="translate(0 -9)" opacity=".6"/>
+  <path class="belly" d="M60,140 C140,60 220,60 300,140 S480,220 560,140 S740,60 820,140 S960,200 1010,120" fill="none" stroke="#E8F5C8" stroke-width="11" stroke-dasharray="14 4" transform="translate(0 7)"/>
+  <polygon points="60,140 18,176 34,146 6,128 40,134" fill="#D32F2F" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  <g transform="translate(1010 120) rotate(-12)">
+    <polygon points="-6,-16 -40,-44 -14,-30 -30,-62 2,-26 6,-18" fill="#D32F2F" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="-6,18 -36,40 -10,26 -2,22" fill="#D32F2F" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="0,-22 34,-26 64,-16 84,-4 80,6 60,10 40,22 0,24" fill="#2E8B57" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+    <polyline points="40,22 60,10 80,6" fill="none" stroke="#000" stroke-width="3"/>
+    <polygon points="16,-20 2,-58 26,-24" fill="#E8D8A8" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="28,-22 22,-52 38,-24" fill="#E8D8A8" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon class="eye" points="38,-12 54,-10 40,-4" fill="#ff2a2a" filter="url(#g)"/>
+    <g class="wh1"><path d="M80,0 C120,20 140,-30 190,-10" fill="none" stroke="#1d5e3a" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="wh2"><path d="M72,10 C110,50 150,20 180,40" fill="none" stroke="#1d5e3a" stroke-width="3" stroke-linecap="round"/></g>
+  </g>
+</g>
+<text x="600" y="252" text-anchor="middle" font-family="Impact,'Arial Black','Arial Narrow Bold',sans-serif" font-size="36" letter-spacing="2" fill="url(#tg)" stroke="#1a0800" stroke-width="7" paint-order="stroke" transform="skewX(-10)" style="transform-box:fill-box;transform-origin:center">THANKS FOR VISITING — KEEP TRAINING!</text>
+</svg>

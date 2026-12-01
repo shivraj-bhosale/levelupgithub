@@ -1,0 +1,5 @@
+# Keep line endings consistent across Windows / Mac / Linux
+* text=auto eol=lf
+*.svg text eol=lf
+*.png binary
+*.gif binary

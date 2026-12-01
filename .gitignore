@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# your personal data — never commit these
+backups/
+themes/*
+!themes/.gitkeep
+.env
+.env.*
+
+# prototype outputs (regenerate with node gen.js)
+examples/_prototypes/**/out/
+examples/_prototypes/**/*.svg
+examples/_prototypes/**/index.html
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
