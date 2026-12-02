@@ -34,7 +34,7 @@
     "tagline": "Matching bugs three in a row since day one.",
     "statsTitle": "SWEET SCORE",
     "footerText": "Thanks for stopping by — sweet coding!",
-    "sectionTitles": { "about": "About Me", "skills": "My Candy Jar", "stats": "Sweet Score", "connect": "Say Hi" },
+    "sectionTitles": { "about": "About Me", "skills": "My Candy Jar", "stats": "Sweet Score", "connect": "Say Hi", "projects": "Sweet Builds" },
     "phrases": ["Level up: {learning}", "Combo streak: shipping every week"]
   },
   "avoid": ["official game logo", "official candy or character designs", "the game's name inside the art"]

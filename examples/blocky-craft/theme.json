@@ -34,7 +34,7 @@
     "tagline": "Mining bugs, crafting features.",
     "statsTitle": "INVENTORY",
     "footerText": "Thanks for visiting! Now go build something.",
-    "sectionTitles": { "about": "Player Info", "skills": "Inventory", "stats": "Achievements", "connect": "Multiplayer" },
+    "sectionTitles": { "about": "Player Info", "skills": "Inventory", "stats": "Achievements", "connect": "Multiplayer", "projects": "Builds" },
     "phrases": ["Currently crafting: {learning}", "Achievement unlocked: 100 green builds"]
   },
   "avoid": ["official game logo", "official mob or character designs", "the game's name inside the art", "official texture packs"]

@@ -34,7 +34,7 @@
     "tagline": "Writing code while the city sleeps.",
     "statsTitle": "CITY LIGHTS",
     "footerText": "Goodnight, and thanks for stopping by.",
-    "sectionTitles": { "about": "About Me", "skills": "Toolbox", "stats": "City Lights", "connect": "Find Me" },
+    "sectionTitles": { "about": "About Me", "skills": "Toolbox", "stats": "City Lights", "connect": "Find Me", "projects": "Little Projects" },
     "phrases": ["Currently exploring: {learning}", "Best debugging hours: 11pm to 2am"]
   },
   "avoid": ["artwork copied from Pinterest or other artists", "real city landmarks with logos"]

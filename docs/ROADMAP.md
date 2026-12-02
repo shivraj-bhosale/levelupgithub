@@ -8,8 +8,8 @@ Each phase lists what **you** need to prepare first. `README.md` is updated at t
 | 1 | Theme spec (`theme.json`) + `/theme` command | ✅ Done |
 | 2 | SVG assets: templates + freeform banner + validator | ✅ Done |
 | 2.5 | Port from Node.js to Python | ✅ Done |
-| 3 | README composer + accurate preview | ⏳ Next |
-| 4 | Apply & revert (backups, dry-run default) | — |
+| 3 | README composer + accurate preview | ✅ Done |
+| 4 | Apply & revert (backups, dry-run default) | ⏳ Next |
 | 5 | Extras: avatar PNG, repo previews, `/theme-tweak`, refresh Action | — |
 | 6 | Polish: example gallery, docs, tests, plugin packaging | — |
 | V2 | Web app (GitHub OAuth + Anthropic API) | idea |
@@ -41,15 +41,32 @@ user-image hero; `gitskin/validate_svg.py`; `gitskin/render.py` (dark + light, v
 **Still to confirm:** the assets rendering inside a real GitHub README. That check happens in Phase 3/4,
 once `gh` is set up.
 
-## Phase 3 — Composer & preview
+## Phase 3 — Composer & preview ✅
 **You prepare:** install GitHub CLI and log in (`winget install --id GitHub.cli`, then `gh auth login`);
 run `python -m gitskin check` until it shows no ✖.
-**Work:** `gitskin/fetch_user.py`, `gitskin/compose.py`, `gitskin/preview.py`
-(GitHub Markdown API → local HTML with light/dark toggle).
-**Done when:** preview matches what GitHub shows.
+**Delivered:**
+- `fetch-user`: one read-only GraphQL query fills `profile.json` (name, role from bio, links, top
+  languages as skills, commits/PRs for 12 months, stars, current streak, 6 most-starred repos).
+  Re-running keeps your own edits and refreshes stats/projects.
+- `compose`: writes `themes/<name>/README.md` with `<picture>` light/dark images, themed section
+  titles, about/learning phrases, links, skills, stats, projects, footer. User text is escaped.
+- `preview`: renders the README with GitHub's own Markdown API (exact) or an offline renderer
+  (approximate), inside a GitHub-profile-style page with a dark/light switch.
+- `build`: render + compose + preview in one command. Example READMEs for all five themes. 41 tests.
+**Confirmed live:** `fetch-user` against a real account and the GitHub-rendered preview.
+**Fixed after the live run:**
+- freeform art had the sample name baked in ("HI, I'M ALEX") → art now uses placeholders
+  (`{{FIRST}}`, `{{ROLE}}`, `{{fit:N}}` …) filled in at render time (`gitskin/art.py`); this also
+  fixed the screen-reader label; banners without a name placeholder get a warning.
+- examples could pick up the user's real `profile.json` → examples always use the sample profile.
+- repos with equal stars are now ordered by most recently pushed.
+**Known limit:** the pixel-night-city example draws its name as pixel shapes, so it keeps "ALEX"
+(render warns about it). Contribution counts are GitHub's own: only commits on a repo's default
+branch count, and private work only if "private contributions" is enabled in GitHub settings.
 
 ## Phase 4 — Apply & revert
-**You prepare:** decide whether to test on a secondary GitHub account first (recommended).
+**You prepare:** `gh` installed and logged in; `gh auth refresh -s user` (to update bio/status);
+a public repo named exactly like your username (`gh repo create <username> --public --add-readme`); decide whether to test on a secondary GitHub account first (recommended).
 **Work:** `gitskin/apply.py` (backup → commit → bio/status), `gitskin/revert.py`,
 `/theme-apply`, `/theme-revert`. Dry-run unless `--yes`.
 **Done when:** apply → revert round-trips your profile exactly.

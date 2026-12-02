@@ -35,7 +35,7 @@
     "tagline": "Power level: OVER 9000 commits — and still training.",
     "statsTitle": "SCOUTER // POWER LEVEL",
     "footerText": "Thanks for visiting — keep training!",
-    "sectionTitles": { "about": "Training Log", "skills": "The Seven Skill Orbs", "stats": "Scouter Reading", "connect": "Summon Me" },
+    "sectionTitles": { "about": "Training Log", "skills": "The Seven Skill Orbs", "stats": "Scouter Reading", "connect": "Summon Me", "projects": "Missions Completed" },
     "phrases": ["Current training arc: {learning}", "Next transformation: Senior Engineer", "Rival: yesterday's version of me"]
   },
   "avoid": ["official logos", "character names inside the art", "official character likenesses", "screenshots or frames from the show"]

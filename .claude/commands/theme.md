@@ -40,8 +40,13 @@ the user they're seeing sample data).
 Write `themes/<name>/art/banner-dark.svg` and `themes/<name>/art/banner-light.svg`:
 - 1200×400, `viewBox="0 0 1200 400"`, `role="img"` and an `aria-label`.
 - Draw the scene from `assets.banner.scene` using the palette, motifs and heading style.
-- Title "Hi, I'm <name>" (respect `typography.heading.uppercase`) plus the role, large and readable.
-  Keep decorations out from behind the text.
+- Title and role, large and readable, written with **placeholders, never the real name**:
+  `HI, I'M {{FIRST}}` (or `{{first}}` if the heading isn't uppercase) and `{{ROLE}}` / `{{role}}`.
+  Add `{{fit:<max width in px>}}` inside each title/role `<text …>` start tag so long names are
+  squeezed to fit, e.g. `<text x="600" y="190" text-anchor="middle" font-size="96" {{fit:1000}}>HI, I'M {{FIRST}}</text>`.
+  Use placeholders in the `aria-label` too: `aria-label="Banner: Hi, I'm {{name}}, {{role}}"`.
+  All placeholders are listed in `gitskin/art.py`. Draw text as `<text>` elements, not as shapes,
+  so the name can change. Keep decorations out from behind the text.
 - CSS `@keyframes` only; intensity matching `effects.animation`. No scripts, no external links,
   fonts only from `gitskin/lib/fonts.py`. Aim for under 100 KB.
 - Prefer bold silhouettes, glow, particles and motion over detailed characters or faces.
@@ -55,14 +60,17 @@ Check the art:
 python -m gitskin validate-svg themes/<name>/art
 ```
 
-## Step 4 — Render all assets
+## Step 4 — Build assets, README and preview
 ```
-python -m gitskin render themes/<name>
+python -m gitskin build themes/<name>
 ```
-This builds dark and light versions of every asset into `themes/<name>/assets/` (templates for
-divider, skills and stats; your art for banner and footer), validates them all, and writes
-`themes/<name>/assets/preview.html`.
+This renders dark and light versions of every asset into `themes/<name>/assets/` (templates for
+divider, skills and stats; your art for banner and footer) and validates them, writes the profile
+`themes/<name>/README.md`, and renders `themes/<name>/readme-preview.html` (with GitHub's own
+renderer when `gh` is available, otherwise offline). Fix anything it reports and run it again.
+Also add a themed `copy.sectionTitles.projects` title when you write theme.json.
 
 ## Step 5 — Tell the user
-Summarise the theme in a few lines (palette, motifs, chosen styles, tone), point them to the
-preview file, and offer to tweak anything. Do not commit, push, or call the GitHub API.
+Summarise the theme in a few lines (palette, motifs, chosen styles, tone), point them to
+`themes/<name>/readme-preview.html`, and offer to tweak anything. If `profile.json` doesn't
+exist, suggest `python -m gitskin fetch-user` so the README uses their real GitHub data. Do not commit, push, or call the GitHub API.

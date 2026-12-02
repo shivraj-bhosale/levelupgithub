@@ -5,129 +5,488 @@
   "description": "Everything about how a themed profile LOOKS and SOUNDS. Personal data (name, skills, links) lives in profile.json, not here.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "name", "title", "prompt", "inspiration", "mood", "palette", "typography", "effects", "motifs", "assets", "copy", "avoid"],
+  "required": [
+    "version",
+    "name",
+    "title",
+    "prompt",
+    "inspiration",
+    "mood",
+    "palette",
+    "typography",
+    "effects",
+    "motifs",
+    "assets",
+    "copy",
+    "avoid"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "version": { "type": "integer", "enum": [1] },
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
     "name": {
       "description": "Folder-safe slug, e.g. 'anime-power-up'. Must match the themes/<name>/ folder.",
-      "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "minLength": 3, "maxLength": 40
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 40
     },
-    "title": { "type": "string", "minLength": 3, "maxLength": 60 },
-    "prompt": { "description": "The user's original words, unchanged.", "type": "string", "minLength": 2, "maxLength": 4000 },
-    "inspiration": { "description": "Neutral description of the style, e.g. '90s action anime'. Style only, no trademarks needed.", "type": "string", "minLength": 3, "maxLength": 200 },
-    "mood": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "string", "minLength": 2, "maxLength": 30 } },
-
-    "palette": {
-      "type": "object", "additionalProperties": false, "required": ["dark", "light"],
-      "properties": {
-        "dark": { "$ref": "#/$defs/modePalette" },
-        "light": { "$ref": "#/$defs/modePalette" }
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 60
+    },
+    "prompt": {
+      "description": "The user's original words, unchanged.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 4000
+    },
+    "inspiration": {
+      "description": "Neutral description of the style, e.g. '90s action anime'. Style only, no trademarks needed.",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "mood": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 30
       }
     },
-
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dark",
+        "light"
+      ],
+      "properties": {
+        "dark": {
+          "$ref": "#/$defs/modePalette"
+        },
+        "light": {
+          "$ref": "#/$defs/modePalette"
+        }
+      }
+    },
     "typography": {
-      "type": "object", "additionalProperties": false, "required": ["heading", "body", "mono"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "heading",
+        "body",
+        "mono"
+      ],
       "properties": {
         "heading": {
-          "type": "object", "additionalProperties": false, "required": ["font", "weight", "style", "uppercase"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "font",
+            "weight",
+            "style",
+            "uppercase"
+          ],
           "properties": {
-            "font": { "$ref": "#/$defs/fontKey" },
-            "weight": { "type": "integer", "enum": [400, 700, 900] },
-            "style": { "type": "string", "enum": ["normal", "italic", "slanted"] },
-            "letterSpacing": { "type": "number", "minimum": 0, "maximum": 20 },
-            "uppercase": { "type": "boolean" }
+            "font": {
+              "$ref": "#/$defs/fontKey"
+            },
+            "weight": {
+              "type": "integer",
+              "enum": [
+                400,
+                700,
+                900
+              ]
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "italic",
+                "slanted"
+              ]
+            },
+            "letterSpacing": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "uppercase": {
+              "type": "boolean"
+            }
           }
         },
-        "body": { "type": "object", "additionalProperties": false, "required": ["font"], "properties": { "font": { "$ref": "#/$defs/fontKey" } } },
-        "mono": { "type": "object", "additionalProperties": false, "required": ["font"], "properties": { "font": { "$ref": "#/$defs/fontKey" } } }
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "font"
+          ],
+          "properties": {
+            "font": {
+              "$ref": "#/$defs/fontKey"
+            }
+          }
+        },
+        "mono": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "font"
+          ],
+          "properties": {
+            "font": {
+              "$ref": "#/$defs/fontKey"
+            }
+          }
+        }
       }
     },
-
     "effects": {
-      "type": "object", "additionalProperties": false, "required": ["animation", "glow", "texture", "shapeLanguage"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "animation",
+        "glow",
+        "texture",
+        "shapeLanguage"
+      ],
       "properties": {
-        "animation": { "type": "string", "enum": ["none", "subtle", "lively", "intense"] },
-        "glow": { "type": "boolean" },
-        "texture": { "type": "string", "enum": ["none", "scanlines", "pixel", "grain", "halftone", "paper"] },
-        "shapeLanguage": { "type": "string", "enum": ["rounded", "angular", "blocky", "organic", "geometric"] }
+        "animation": {
+          "type": "string",
+          "enum": [
+            "none",
+            "subtle",
+            "lively",
+            "intense"
+          ]
+        },
+        "glow": {
+          "type": "boolean"
+        },
+        "texture": {
+          "type": "string",
+          "enum": [
+            "none",
+            "scanlines",
+            "pixel",
+            "grain",
+            "halftone",
+            "paper"
+          ]
+        },
+        "shapeLanguage": {
+          "type": "string",
+          "enum": [
+            "rounded",
+            "angular",
+            "blocky",
+            "organic",
+            "geometric"
+          ]
+        }
       }
     },
-
     "motifs": {
       "description": "Visual building blocks of the theme, e.g. 'flame aura', 'grass block', 'wrapped candy'.",
-      "type": "array", "minItems": 3, "maxItems": 8,
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
       "items": {
-        "type": "object", "additionalProperties": false, "required": ["name", "description"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description"
+        ],
         "properties": {
-          "name": { "type": "string", "minLength": 2, "maxLength": 40 },
-          "description": { "type": "string", "minLength": 5, "maxLength": 300 }
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40
+          },
+          "description": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 300
+          }
         }
       }
     },
-
     "assets": {
-      "type": "object", "additionalProperties": false, "required": ["banner", "divider", "skills", "statsCard", "footer"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "banner",
+        "divider",
+        "skills",
+        "statsCard",
+        "footer"
+      ],
       "properties": {
         "banner": {
-          "type": "object", "additionalProperties": false, "required": ["heroArt", "scene"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "heroArt",
+            "scene"
+          ],
           "properties": {
-            "heroArt": { "description": "'drawn' = Claude writes the SVG; 'user-image' = user supplies an image file.", "type": "string", "enum": ["drawn", "user-image"] },
-            "scene": { "type": "string", "minLength": 20, "maxLength": 1500 },
-            "userImage": { "description": "Path relative to the theme folder, when heroArt is 'user-image'.", "type": "string", "pattern": "^[^/\\\\][^:]*\\.(png|jpg|jpeg|gif|webp|svg)$" }
+            "heroArt": {
+              "description": "'drawn' = Claude writes the SVG; 'user-image' = user supplies an image file.",
+              "type": "string",
+              "enum": [
+                "drawn",
+                "user-image"
+              ]
+            },
+            "scene": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 1500
+            },
+            "userImage": {
+              "description": "Path relative to the theme folder, when heroArt is 'user-image'.",
+              "type": "string",
+              "pattern": "^[^/\\\\][^:]*\\.(png|jpg|jpeg|gif|webp|svg)$"
+            }
           }
         },
-        "divider": { "type": "object", "additionalProperties": false, "required": ["style"], "properties": { "style": { "type": "string", "enum": ["beam", "wave", "pixel", "dots", "line"] } } },
-        "skills": { "type": "object", "additionalProperties": false, "required": ["style"], "properties": { "style": { "type": "string", "enum": ["orbs", "badges", "blocks"] } } },
-        "statsCard": { "type": "object", "additionalProperties": false, "required": ["style"], "properties": { "style": { "type": "string", "enum": ["hud", "terminal", "card"] } } },
+        "divider": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "style"
+          ],
+          "properties": {
+            "style": {
+              "type": "string",
+              "enum": [
+                "beam",
+                "wave",
+                "pixel",
+                "dots",
+                "line"
+              ]
+            }
+          }
+        },
+        "skills": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "style"
+          ],
+          "properties": {
+            "style": {
+              "type": "string",
+              "enum": [
+                "orbs",
+                "badges",
+                "blocks"
+              ]
+            }
+          }
+        },
+        "statsCard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "style"
+          ],
+          "properties": {
+            "style": {
+              "type": "string",
+              "enum": [
+                "hud",
+                "terminal",
+                "card"
+              ]
+            }
+          }
+        },
         "footer": {
-          "type": "object", "additionalProperties": false, "required": ["scene"],
-          "properties": { "scene": { "type": "string", "minLength": 10, "maxLength": 1000 } }
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scene"
+          ],
+          "properties": {
+            "scene": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 1000
+            }
+          }
         }
       }
     },
-
     "copy": {
-      "type": "object", "additionalProperties": false, "required": ["tone", "tagline", "statsTitle", "footerText", "sectionTitles", "phrases"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tone",
+        "tagline",
+        "statsTitle",
+        "footerText",
+        "sectionTitles",
+        "phrases"
+      ],
       "properties": {
-        "tone": { "type": "string", "minLength": 3, "maxLength": 200 },
-        "tagline": { "type": "string", "minLength": 3, "maxLength": 120 },
-        "statsTitle": { "type": "string", "minLength": 2, "maxLength": 40 },
-        "footerText": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "tone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "statsTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "footerText": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
         "sectionTitles": {
-          "type": "object", "additionalProperties": false, "required": ["about", "skills", "stats", "connect"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "about",
+            "skills",
+            "stats",
+            "connect"
+          ],
           "properties": {
-            "about": { "type": "string", "minLength": 2, "maxLength": 40 },
-            "skills": { "type": "string", "minLength": 2, "maxLength": 40 },
-            "stats": { "type": "string", "minLength": 2, "maxLength": 40 },
-            "connect": { "type": "string", "minLength": 2, "maxLength": 40 }
+            "about": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 40
+            },
+            "skills": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 40
+            },
+            "stats": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 40
+            },
+            "connect": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 40
+            },
+            "projects": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 40
+            }
           }
         },
-        "phrases": { "type": "array", "minItems": 1, "maxItems": 10, "items": { "type": "string", "minLength": 3, "maxLength": 120 } }
+        "phrases": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120
+          }
+        }
       }
     },
-
     "avoid": {
       "description": "Things that must NOT appear in the art: logos, official character names/likenesses, trademarks.",
-      "type": "array", "minItems": 1, "maxItems": 20, "items": { "type": "string", "minLength": 2, "maxLength": 100 }
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 100
+      }
     }
   },
-
   "$defs": {
-    "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
-    "fontKey": { "type": "string", "enum": ["impact", "arial-black", "trebuchet", "verdana", "georgia", "consolas", "courier", "segoe", "comic", "script", "system-sans", "system-serif", "system-mono"] },
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "fontKey": {
+      "type": "string",
+      "enum": [
+        "impact",
+        "arial-black",
+        "trebuchet",
+        "verdana",
+        "georgia",
+        "consolas",
+        "courier",
+        "segoe",
+        "comic",
+        "script",
+        "system-sans",
+        "system-serif",
+        "system-mono"
+      ]
+    },
     "modePalette": {
-      "type": "object", "additionalProperties": false,
-      "required": ["background", "surface", "text", "textMuted", "primary", "secondary", "accent", "highlight"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "background",
+        "surface",
+        "text",
+        "textMuted",
+        "primary",
+        "secondary",
+        "accent",
+        "highlight"
+      ],
       "properties": {
-        "background": { "$ref": "#/$defs/hex" },
-        "surface": { "$ref": "#/$defs/hex" },
-        "text": { "$ref": "#/$defs/hex" },
-        "textMuted": { "$ref": "#/$defs/hex" },
-        "primary": { "$ref": "#/$defs/hex" },
-        "secondary": { "$ref": "#/$defs/hex" },
-        "accent": { "$ref": "#/$defs/hex" },
-        "highlight": { "$ref": "#/$defs/hex" }
+        "background": {
+          "$ref": "#/$defs/hex"
+        },
+        "surface": {
+          "$ref": "#/$defs/hex"
+        },
+        "text": {
+          "$ref": "#/$defs/hex"
+        },
+        "textMuted": {
+          "$ref": "#/$defs/hex"
+        },
+        "primary": {
+          "$ref": "#/$defs/hex"
+        },
+        "secondary": {
+          "$ref": "#/$defs/hex"
+        },
+        "accent": {
+          "$ref": "#/$defs/hex"
+        },
+        "highlight": {
+          "$ref": "#/$defs/hex"
+        }
       }
     }
   }

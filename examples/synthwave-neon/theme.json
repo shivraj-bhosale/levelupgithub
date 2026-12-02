@@ -34,7 +34,7 @@
     "tagline": "Coding into the neon sunset since forever.",
     "statsTitle": "SYSTEM STATUS",
     "footerText": "Stay rad. See you next frame.",
-    "sectionTitles": { "about": "Now Playing", "skills": "Synth Rack", "stats": "System Status", "connect": "Tune In" },
+    "sectionTitles": { "about": "Now Playing", "skills": "Synth Rack", "stats": "System Status", "connect": "Tune In", "projects": "Greatest Hits" },
     "phrases": ["Now playing: {learning}", "Rewinding bugs since day one"]
   },
   "avoid": ["album covers", "band logos", "brand names inside the art"]

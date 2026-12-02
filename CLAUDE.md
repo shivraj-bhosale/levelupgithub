@@ -49,8 +49,15 @@ Read `docs/PRD.md` for the product, `docs/ROADMAP.md` for the current phase.
   skills, stats card, plus fallback banner and footer. Parameterised by `theme.json`.
 - **Freeform (Claude-written SVG)** in `themes/<name>/art/` (`banner-dark.svg`, `banner-light.svg`,
   optional `footer-*.svg`). When present they replace the template banner/footer.
+  **Never hard-code a person's name, role or details in art** — use placeholders such as
+  `{{FIRST}}`, `{{ROLE}}`, `{{name}}` and `{{fit:N}}` (see `gitskin/art.py`); render fills them in.
+- `examples/` is committed and always rendered with `profile.example.json` (enforced in code).
+  Never put the user's real `profile.json` data into `examples/`.
 - `python -m gitskin render themes/<name>` builds everything into `themes/<name>/assets/` and
   validates every file (`gitskin/validate_svg.py`). Never hand-edit files in `assets/`; edit `art/` or templates.
+- `python -m gitskin compose` writes `themes/<name>/README.md` (images via `<picture>`, paths `./assets/…`);
+  `preview` renders it as a profile page; `build` = render + compose + preview.
+- `python -m gitskin fetch-user` fills `profile.json` from GitHub (read-only GraphQL via `gh`).
 - Use `/theme` (`.claude/commands/theme.md`) for the full flow.
 - Prefer simple bold shapes, silhouettes, glow, and motion over detailed figures —
   detailed characters are where hand-written SVG looks weakest.

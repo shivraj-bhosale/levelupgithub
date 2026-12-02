@@ -28,6 +28,26 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("theme_dir", help="theme folder, e.g. themes/my-theme")
     p.add_argument("--profile", help="profile JSON (default: profile.json, else profile.example.json)")
 
+    p = sub.add_parser("fetch-user", help="fill profile.json from your GitHub account (read-only, needs gh)")
+    p.add_argument("--out", help="where to write (default: profile.json)")
+    p.add_argument("--dry-run", action="store_true", help="show the result, write nothing")
+
+    p = sub.add_parser("compose", help="write the profile README.md for a theme")
+    p.add_argument("theme_dir")
+    p.add_argument("--profile")
+
+    p = sub.add_parser("preview", help="render README.md as your GitHub profile page (readme-preview.html)")
+    p.add_argument("theme_dir")
+    p.add_argument("--profile")
+    p.add_argument("--offline", action="store_true", help="don't use GitHub's renderer")
+    p.add_argument("--open", action="store_true", help="open the preview in your browser")
+
+    p = sub.add_parser("build", help="render + compose + preview in one go")
+    p.add_argument("theme_dir")
+    p.add_argument("--profile")
+    p.add_argument("--offline", action="store_true")
+    p.add_argument("--open", action="store_true")
+
     args = parser.parse_args(argv)
 
     # import lazily so `check` works even if a later module has a problem
@@ -43,6 +63,27 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "render":
         from .render import main as run
         return run(args.theme_dir, args.profile)
+    if args.command == "fetch-user":
+        from .fetch_user import main as run
+        return run(args.out, args.dry_run)
+    if args.command == "compose":
+        from .compose import main as run
+        return run(args.theme_dir, args.profile)
+    if args.command == "preview":
+        from .preview import main as run
+        return run(args.theme_dir, args.profile, args.offline, args.open)
+    if args.command == "build":
+        from .compose import main as compose
+        from .preview import main as preview
+        from .render import main as render
+        for step in (lambda: render(args.theme_dir, args.profile),
+                     lambda: compose(args.theme_dir, args.profile),
+                     lambda: preview(args.theme_dir, args.profile, args.offline, args.open)):
+            code = step()
+            print()
+            if code:
+                return code
+        return 0
     return 2
 
 

@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import ROOT
+from .art import fill_art
 from .lib.schema import validate
 from .templates import TEMPLATES
 from .validate_svg import check_svg
@@ -32,6 +33,16 @@ class AssetReport:
     source: str
     kb: float
     warnings: list[str] = field(default_factory=list)
+
+
+def profile_for(theme_dir: str | Path, explicit: str | Path | None) -> str | Path | None:
+    """Examples are committed to the repo, so they always use the sample profile, never your real one."""
+    if explicit:
+        return explicit
+    examples = (ROOT / "examples").resolve()
+    if examples in Path(theme_dir).resolve().parents:
+        return ROOT / "profile.example.json"
+    return None
 
 
 def load_profile(explicit: str | Path | None = None) -> tuple[dict, Path]:
@@ -65,7 +76,7 @@ def render(theme_dir: str | Path, profile_path: str | Path | None = None) -> tup
     errors, _, theme = check_theme(theme_dir / "theme.json")
     if errors:
         raise RenderError("theme.json is invalid:\n  " + "\n  ".join(errors))
-    profile, profile_file = load_profile(profile_path)
+    profile, profile_file = load_profile(profile_for(theme_dir, profile_path))
 
     out_dir = theme_dir / "assets"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -77,8 +88,12 @@ def render(theme_dir: str | Path, profile_path: str | Path | None = None) -> tup
             art = None
             if asset == "footer" or (asset == "banner" and not user_image):
                 art = find_art(theme_dir, asset, mode)
+            art_warnings: list[str] = []
             if art:
-                svg = art[0].read_text(encoding="utf-8")
+                svg, art_errors, art_warnings = fill_art(art[0].read_text(encoding="utf-8"), theme, profile,
+                                                         check_name=asset == "banner")
+                if art_errors:
+                    raise RenderError(f"{art[0]}:\n  " + "\n  ".join(art_errors))
                 source = "art (dark reused)" if art[1] else "art"
             else:
                 try:
@@ -91,7 +106,7 @@ def render(theme_dir: str | Path, profile_path: str | Path | None = None) -> tup
                 raise RenderError(f"{asset}-{mode}.svg ({source}) would not render on GitHub:\n  " + "\n  ".join(errs))
             name = f"{asset}-{mode}.svg"
             (out_dir / name).write_text(svg, encoding="utf-8", newline="\n")
-            report.append(AssetReport(name, source, size / 1024, warns))
+            report.append(AssetReport(name, source, size / 1024, art_warnings + warns))
 
     write_preview(out_dir, theme)
     return theme, profile_file, out_dir, report

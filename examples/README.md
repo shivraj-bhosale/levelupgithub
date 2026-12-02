@@ -5,6 +5,8 @@ Five complete themes, each made of a `theme.json` (look and voice) plus generate
 `python -m gitskin validate-svg`: CSS animations only, no scripts, no external fonts or links.
 
 Rendered with the sample details in [`profile.example.json`](../profile.example.json).
+Each folder also has the full profile `README.md` that GitSkin composed for it, e.g.
+[anime-power-up/README.md](anime-power-up/README.md).
 
 | Theme | Prompt | Banner | Divider · Skills · Stats |
 |---|---|---|---|
@@ -44,9 +46,9 @@ Rendered with the sample details in [`profile.example.json`](../profile.example.
 
 ## Regenerating
 ```powershell
-python -m gitskin render examples/candy-land
+python -m gitskin build examples/candy-land
 ```
-Each folder then has an `assets/preview.html` with a dark/light switch (git-ignored).
+This re-renders the assets, rewrites the README and creates `readme-preview.html` (git-ignored).
 
 The throwaway Node.js prototype generators that first produced the anime, synthwave and pixel-city
 art were removed when the project moved to Python; they are in the git history (commit `e9dc1ac`).

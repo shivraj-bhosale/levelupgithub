@@ -13,8 +13,10 @@ More in the [example gallery](examples/README.md).
 
 ## Status
 
-**Phases 0–2 done, now in Python:** you can design a theme and generate all its artwork locally.
-Putting it on GitHub comes in Phases 3–4. See the [roadmap](docs/ROADMAP.md).
+**Phases 0–3 done:** you can design a theme, generate its artwork, compose the full profile
+README with your real GitHub data and preview it exactly as GitHub renders it. Publishing to
+GitHub comes in Phase 4.
+See the [roadmap](docs/ROADMAP.md).
 
 | Phase | What | Status |
 |---|---|---|
@@ -22,8 +24,8 @@ Putting it on GitHub comes in Phases 3–4. See the [roadmap](docs/ROADMAP.md).
 | 1 | Theme spec + `/theme` command | ✅ |
 | 2 | SVG assets (templates, Claude art, validator) | ✅ |
 | 2.5 | Port from Node.js to Python | ✅ |
-| 3 | README composer + preview | ⏳ next |
-| 4 | Apply & revert | — |
+| 3 | README composer + preview | ✅ |
+| 4 | Apply & revert | ⏳ next |
 | 5 | Avatar, extras, live stats | — |
 | 6 | Polish & release | — |
 
@@ -33,7 +35,7 @@ Putting it on GitHub comes in Phases 3–4. See the [roadmap](docs/ROADMAP.md).
 |---|---|---|
 | Python 3.10+ | runs GitSkin (standard library only, nothing to `pip install`) | https://www.python.org/downloads/ (tick "Add python.exe to PATH") |
 | Git | version control | https://git-scm.com |
-| GitHub CLI `gh` | talks to GitHub safely; your login stays inside `gh`, GitSkin never sees a token. **Needed from Phase 3.** | `winget install --id GitHub.cli` |
+| GitHub CLI `gh` | talks to GitHub safely; your login stays inside `gh`, GitSkin never sees a token. **Needed for `fetch-user`, the exact GitHub preview, and publishing.** | `winget install --id GitHub.cli` |
 | Claude Code | the AI designer (desktop app or CLI), needs Claude Pro/Max | https://claude.com/claude-code |
 
 On macOS/Linux use `python3` wherever this README says `python`.
@@ -44,25 +46,32 @@ Check your setup. It prints ✔ / ! / ✖ with a "how to fix" line, and never ch
 python -m gitskin check
 ```
 
-## Use it now (Phases 1–2)
+## Use it now (Phases 1–3)
 
-1. **Your details:** copy the sample profile and edit it (name, role, skills, demo stats).
-   `profile.json` is git-ignored, so your details stay on your machine.
+1. **Your details:** fill `profile.json` from your GitHub account (read-only, needs `gh`):
    ```powershell
-   Copy-Item profile.example.json profile.json
+   python -m gitskin fetch-user
    ```
+   Then open `profile.json` and adjust your role, skills, "about" lines and what you're learning.
+   Re-running `fetch-user` later keeps your edits and only refreshes stats and projects.
+   Low commit count? GitHub only counts commits on a repo's **default branch**, and private
+   work only if "Include private contributions" is on in your GitHub profile settings.
+   No `gh` yet? Copy the sample instead: `Copy-Item profile.example.json profile.json`.
+   `profile.json` is git-ignored, so your details stay on your machine.
 2. **Design a theme:** open this folder in Claude Code and run:
    ```
    /theme a cozy pixel-art forest with fireflies
    ```
    Claude writes `themes/<name>/theme.json`, draws the banner in `themes/<name>/art/`,
-   and renders everything.
-3. **Look at it:** open `themes/<name>/assets/preview.html` in your browser and use the Dark/Light switch.
+   and builds everything.
+3. **Look at it:** open `themes/<name>/readme-preview.html`. It shows your README the way it will
+   look on your GitHub profile page, with a Dark/Light switch. With `gh` installed it's rendered by
+   GitHub itself (exact); without it, by a built-in renderer (close, but approximate).
 
-Already have a theme and only want to re-render it?
+Changed something by hand (profile.json, theme.json, art)? Rebuild:
 
 ```powershell
-python -m gitskin render themes/<name>
+python -m gitskin build themes/<name> --open
 ```
 
 ### Commands
@@ -74,7 +83,11 @@ Everything runs through one entry point: `python -m gitskin <command>`.
 | `python -m gitskin check` | Checks your tools and GitHub login |
 | `python -m gitskin validate themes/<name>` | Checks a `theme.json` (schema and readable colours) |
 | `python -m gitskin validate-svg <folder or files>` | Checks SVGs will render on GitHub |
-| `python -m gitskin render themes/<name>` | Builds all assets (dark and light) plus `preview.html` |
+| `python -m gitskin fetch-user` | Fills `profile.json` from your GitHub account (read-only) |
+| `python -m gitskin render themes/<name>` | Builds all assets (dark and light) plus `assets/preview.html` |
+| `python -m gitskin compose themes/<name>` | Writes the profile `README.md` for the theme |
+| `python -m gitskin preview themes/<name>` | Renders `readme-preview.html` (`--offline`, `--open`) |
+| `python -m gitskin build themes/<name>` | render + compose + preview in one go |
 | `python -m unittest` | Runs the test suite |
 
 ### How a theme is built
@@ -83,9 +96,11 @@ Everything runs through one entry point: `python -m gitskin <command>`.
 /theme "your idea"
    └─► themes/<name>/theme.json      look & voice: palette, fonts, motifs, styles, copy
    └─► themes/<name>/art/*.svg       Claude-drawn banner (and optional footer)
-   └─► python -m gitskin render
-         └─► themes/<name>/assets/   banner, divider, skills, stats, footer × dark/light
-                                     (every file checked against GitHub's rules)
+   └─► python -m gitskin build
+         ├─► themes/<name>/assets/   banner, divider, skills, stats, footer × dark/light
+         │                           (every file checked against GitHub's rules)
+         ├─► themes/<name>/README.md the profile README (light/dark images via <picture>)
+         └─► themes/<name>/readme-preview.html   how it will look on GitHub
 ```
 
 The divider, skills and stats card come from code templates, so they always render correctly.
@@ -106,7 +121,10 @@ gitskin/               the Python package
   check_env.py         environment checker
   validate_theme.py    theme.json checks
   validate_svg.py      GitHub SVG rules
+  fetch_user.py        fills profile.json from GitHub (read-only)
   render.py            builds a theme's assets
+  compose.py           writes the profile README.md
+  preview.py           renders the README as a profile page
   lib/                 fonts, colours, schema validator, SVG helpers
   templates/           divider, skills, stats, banner, footer, decorations
 tests/                 python -m unittest

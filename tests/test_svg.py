@@ -13,7 +13,8 @@ from gitskin.templates import banner, divider, footer, skills, stats
 from gitskin.validate_svg import check_svg
 
 BASE = json.loads((ROOT / "examples" / "anime-power-up" / "theme.json").read_text(encoding="utf-8"))
-PROFILE = json.loads((ROOT / "profile.example.json").read_text(encoding="utf-8"))
+EXAMPLE_PROFILE = ROOT / "profile.example.json"
+PROFILE = json.loads((EXAMPLE_PROFILE).read_text(encoding="utf-8"))
 
 STYLES = {
     ("divider", divider): ["beam", "wave", "pixel", "dots", "line"],
@@ -107,7 +108,7 @@ class RenderCommand(unittest.TestCase):
         shutil.copytree(ROOT / "examples" / "blocky-craft", self.dir, ignore=shutil.ignore_patterns("assets"))
 
     def test_renders_all_assets_in_both_modes(self):
-        _, _, out_dir, report = render(self.dir)
+        _, _, out_dir, report = render(self.dir, EXAMPLE_PROFILE)
         self.assertEqual(len(report), 10)
         for name in ("banner", "divider", "skills", "stats", "footer"):
             for mode in ("dark", "light"):
@@ -120,7 +121,7 @@ class RenderCommand(unittest.TestCase):
         (art / "banner-dark.svg").write_text(
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" aria-label="art"><rect width="10" height="10"/></svg>',
             encoding="utf-8")
-        _, _, _, report = render(self.dir)
+        _, _, _, report = render(self.dir, EXAMPLE_PROFILE)
         sources = {r.name: r.source for r in report}
         self.assertEqual(sources["banner-dark.svg"], "art")
         self.assertEqual(sources["banner-light.svg"], "art (dark reused)")
@@ -131,14 +132,14 @@ class RenderCommand(unittest.TestCase):
         art.mkdir()
         (art / "banner-dark.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><script/></svg>', encoding="utf-8")
         with self.assertRaises(RenderError):
-            render(self.dir)
+            render(self.dir, EXAMPLE_PROFILE)
 
     def test_user_image_hero_is_embedded(self):
         theme = json.loads((self.dir / "theme.json").read_text(encoding="utf-8"))
         theme["assets"]["banner"].update(heroArt="user-image", userImage="hero.png")
         (self.dir / "theme.json").write_text(json.dumps(theme), encoding="utf-8")
         (self.dir / "hero.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 32)
-        _, _, out_dir, report = render(self.dir)
+        _, _, out_dir, report = render(self.dir, EXAMPLE_PROFILE)
         self.assertIn("data:image/png;base64,", (out_dir / "banner-dark.svg").read_text(encoding="utf-8"))
         self.assertEqual({r.name: r.source for r in report}["banner-dark.svg"], "template + your image")
 
