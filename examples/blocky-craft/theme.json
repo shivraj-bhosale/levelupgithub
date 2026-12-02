@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/theme.schema.json",
+  "version": 1,
+  "name": "blocky-craft",
+  "title": "Blocky Craft",
+  "prompt": "Minecraft",
+  "inspiration": "voxel sandbox games: blocky terrain, pixel textures, mining and crafting",
+  "mood": ["playful", "adventurous", "creative"],
+  "palette": {
+    "dark":  { "background": "#14110F", "surface": "#2B2622", "text": "#F2F2F2", "textMuted": "#B5ADA3", "primary": "#6ABE30", "secondary": "#C8874A", "accent": "#5BC0EB", "highlight": "#FFD24A" },
+    "light": { "background": "#EAF6FF", "surface": "#FFFFFF", "text": "#1B1B1B", "textMuted": "#555555", "primary": "#2E7D1E", "secondary": "#6D4520", "accent": "#0277BD", "highlight": "#8A6500" }
+  },
+  "typography": {
+    "heading": { "font": "courier", "weight": 700, "style": "normal", "letterSpacing": 1, "uppercase": true },
+    "body": { "font": "verdana" },
+    "mono": { "font": "consolas" }
+  },
+  "effects": { "animation": "subtle", "glow": false, "texture": "pixel", "shapeLanguage": "blocky" },
+  "motifs": [
+    { "name": "grass block", "description": "Cube with a green pixel-textured top and brown dirt sides." },
+    { "name": "ore blocks", "description": "Grey stone cubes speckled with cyan, gold or red ore pixels." },
+    { "name": "square sun", "description": "Flat square sun and blocky clouds drifting slowly." },
+    { "name": "pickaxe", "description": "Simple pixel pickaxe icon, original design." }
+  ],
+  "assets": {
+    "banner": { "heroArt": "drawn", "scene": "Side view of blocky terrain layers (grass, dirt, stone with ores), square sun, blocky clouds drifting, a pixel title stamped above like signage." },
+    "divider": { "style": "pixel" },
+    "skills": { "style": "blocks" },
+    "statsCard": { "style": "card" },
+    "footer": { "scene": "Underground strip of stone and ore blocks with a torch flickering." }
+  },
+  "copy": {
+    "tone": "Cheerful builder voice: mining, crafting, levelling up.",
+    "tagline": "Mining bugs, crafting features.",
+    "statsTitle": "INVENTORY",
+    "footerText": "Thanks for visiting! Now go build something.",
+    "sectionTitles": { "about": "Player Info", "skills": "Inventory", "stats": "Achievements", "connect": "Multiplayer" },
+    "phrases": ["Currently crafting: {learning}", "Achievement unlocked: 100 green builds"]
+  },
+  "avoid": ["official game logo", "official mob or character designs", "the game's name inside the art", "official texture packs"]
+}

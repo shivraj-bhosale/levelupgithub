@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/theme.schema.json",
+  "version": 1,
+  "name": "candy-land",
+  "title": "Candy Land",
+  "prompt": "candy crush",
+  "inspiration": "sweet match-three puzzle games: glossy candies, bright sugar colours, sparkles",
+  "mood": ["sweet", "cheerful", "bouncy"],
+  "palette": {
+    "dark":  { "background": "#2A0E2E", "surface": "#3D1642", "text": "#FFF0F7", "textMuted": "#E0B3D0", "primary": "#FF7AC6", "secondary": "#7FE3D4", "accent": "#FFD166", "highlight": "#FF4F79" },
+    "light": { "background": "#FFF5FA", "surface": "#FFFFFF", "text": "#4A1238", "textMuted": "#8A4A72", "primary": "#C2185B", "secondary": "#00796B", "accent": "#A05F00", "highlight": "#D81B60" }
+  },
+  "typography": {
+    "heading": { "font": "arial-black", "weight": 900, "style": "normal", "letterSpacing": 1, "uppercase": false },
+    "body": { "font": "trebuchet" },
+    "mono": { "font": "consolas" }
+  },
+  "effects": { "animation": "lively", "glow": false, "texture": "none", "shapeLanguage": "rounded" },
+  "motifs": [
+    { "name": "glossy candies", "description": "Round, wrapped and striped candies with a white shine highlight." },
+    { "name": "sparkle pop", "description": "Four-point sparkles popping when candies match." },
+    { "name": "candy stripes", "description": "Diagonal pink and white peppermint stripes." },
+    { "name": "jelly bounce", "description": "Squash-and-stretch bouncing animation." }
+  ],
+  "assets": {
+    "banner": { "heroArt": "drawn", "scene": "Pastel sky with floating glossy candies bouncing, sparkles popping, peppermint-striped title in chunky rounded letters." },
+    "divider": { "style": "dots" },
+    "skills": { "style": "orbs" },
+    "statsCard": { "style": "card" },
+    "footer": { "scene": "Row of candies that bounce one after another like a wave." }
+  },
+  "copy": {
+    "tone": "Sweet, bubbly, encouraging.",
+    "tagline": "Matching bugs three in a row since day one.",
+    "statsTitle": "SWEET SCORE",
+    "footerText": "Thanks for stopping by — sweet coding!",
+    "sectionTitles": { "about": "About Me", "skills": "My Candy Jar", "stats": "Sweet Score", "connect": "Say Hi" },
+    "phrases": ["Level up: {learning}", "Combo streak: shipping every week"]
+  },
+  "avoid": ["official game logo", "official candy or character designs", "the game's name inside the art"]
+}

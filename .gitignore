@@ -1,17 +1,22 @@
-# dependencies
-node_modules/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
 
 # your personal data — never commit these
 backups/
+profile.json
 themes/*
 !themes/.gitkeep
 .env
 .env.*
 
-# prototype outputs (regenerate with node gen.js)
-examples/_prototypes/**/out/
-examples/_prototypes/**/*.svg
-examples/_prototypes/**/index.html
+# local asset previews (regenerate with python -m gitskin render)
+**/assets/preview.html
+
 
 # OS / editor noise
 .DS_Store

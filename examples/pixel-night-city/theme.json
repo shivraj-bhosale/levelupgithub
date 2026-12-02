@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/theme.schema.json",
+  "version": 1,
+  "name": "pixel-night-city",
+  "title": "Pixel Night City",
+  "prompt": "cozy pixel-art city at night, someone walking their dog",
+  "inspiration": "cozy 16-bit pixel art city scenes",
+  "mood": ["cozy", "calm", "nostalgic"],
+  "palette": {
+    "dark":  { "background": "#06111F", "surface": "#0C2236", "text": "#E6F2FF", "textMuted": "#8FA9C4", "primary": "#FFE08A", "secondary": "#8FE3FF", "accent": "#FF6B6B", "highlight": "#FFD77A" },
+    "light": { "background": "#EAF4FF", "surface": "#FFFFFF", "text": "#0B1A2B", "textMuted": "#4A6580", "primary": "#1F4A6E", "secondary": "#00739E", "accent": "#C62828", "highlight": "#8A5A00" }
+  },
+  "typography": {
+    "heading": { "font": "courier", "weight": 700, "style": "normal", "letterSpacing": 2, "uppercase": true },
+    "body": { "font": "verdana" },
+    "mono": { "font": "courier" }
+  },
+  "effects": { "animation": "subtle", "glow": true, "texture": "pixel", "shapeLanguage": "blocky" },
+  "motifs": [
+    { "name": "lit windows", "description": "Grid of warm yellow and cyan windows, a few flickering." },
+    { "name": "pixel stars", "description": "Square stars and plus-shaped sparkles that twinkle in steps." },
+    { "name": "street lamp", "description": "Tall lamp post with a square pixel glow halo." },
+    { "name": "walker and dog", "description": "Small pixel figure in a coat with a sitting dog, seen from behind." }
+  ],
+  "assets": {
+    "banner": { "heroArt": "drawn", "scene": "Night skyline with flickering windows, pixel moon, distant bridge with moving car lights, railing in front, a figure and dog looking at the city. Pixel-font title with warm glow." },
+    "divider": { "style": "pixel" },
+    "skills": { "style": "blocks" },
+    "statsCard": { "style": "card" },
+    "footer": { "scene": "Row of tiny pixel buildings with one window lighting up after another." }
+  },
+  "copy": {
+    "tone": "Quiet, friendly, a little poetic.",
+    "tagline": "Writing code while the city sleeps.",
+    "statsTitle": "CITY LIGHTS",
+    "footerText": "Goodnight, and thanks for stopping by.",
+    "sectionTitles": { "about": "About Me", "skills": "Toolbox", "stats": "City Lights", "connect": "Find Me" },
+    "phrases": ["Currently exploring: {learning}", "Best debugging hours: 11pm to 2am"]
+  },
+  "avoid": ["artwork copied from Pinterest or other artists", "real city landmarks with logos"]
+}

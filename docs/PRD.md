@@ -90,7 +90,7 @@ prompt ─► /theme (Claude) ─► theme.json ─► schema check
               ┌───────────────────┴───────────────────┐
      templates (code, reliable)            freeform SVG (Claude) / hero art slot
               └───────────────────┬───────────────────┘
-                          validate-svg.js
+                          validate_svg.py
                                   │
                  compose README + real data (gh api)
                                   │
@@ -99,4 +99,10 @@ prompt ─► /theme (Claude) ─► theme.json ─► schema check
             apply: backup ─► commit profile repo ─► bio/status
 ```
 
-**Stack:** Node.js ≥ 20, plain JavaScript, GitHub CLI (`gh`), Claude Code slash commands.
+**Stack:** Python ≥ 3.10 (standard library only), GitHub CLI (`gh`), Claude Code slash commands.
+One command-line entry point: `python -m gitskin <command>`.
+
+**Why Python:** readable for contributors who are learning, a natural fit for the tools Phase 5
+may need (image processing such as Pillow), and the standard library covers everything so far
+(JSON, files, subprocess for `gh`, unittest). The project started in Node.js and was ported
+after Phase 2, while it was still small.

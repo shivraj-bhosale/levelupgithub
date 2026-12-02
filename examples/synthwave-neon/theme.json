@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/theme.schema.json",
+  "version": 1,
+  "name": "synthwave-neon",
+  "title": "Synthwave Neon",
+  "prompt": "80s synthwave, neon grid, retro sun",
+  "inspiration": "1980s retro-futurism, outrun and synthwave album art",
+  "mood": ["nostalgic", "cool", "dreamy"],
+  "palette": {
+    "dark":  { "background": "#0D0221", "surface": "#1A0B3B", "text": "#F5E9FF", "textMuted": "#B9A6D9", "primary": "#FF3DF2", "secondary": "#7DF9FF", "accent": "#FFE66D", "highlight": "#FF2E93" },
+    "light": { "background": "#FFF0FB", "surface": "#FFFFFF", "text": "#2A0B4F", "textMuted": "#6B4C8A", "primary": "#B0108F", "secondary": "#00838F", "accent": "#A05F00", "highlight": "#D81B60" }
+  },
+  "typography": {
+    "heading": { "font": "trebuchet", "weight": 900, "style": "normal", "letterSpacing": 6, "uppercase": true },
+    "body": { "font": "segoe" },
+    "mono": { "font": "consolas" }
+  },
+  "effects": { "animation": "lively", "glow": true, "texture": "scanlines", "shapeLanguage": "geometric" },
+  "motifs": [
+    { "name": "neon grid", "description": "Magenta perspective grid scrolling toward the viewer." },
+    { "name": "striped sun", "description": "Yellow-to-pink sun cut by horizontal stripes, sitting on the horizon." },
+    { "name": "wireframe mountains", "description": "Dark mountain silhouettes with glowing neon edges." },
+    { "name": "chrome script", "description": "Cursive neon subtitle under a bold glowing title." }
+  ],
+  "assets": {
+    "banner": { "heroArt": "drawn", "scene": "Retro sun behind neon-edged mountains, endless scrolling magenta grid, twinkling stars, glowing title and cursive role." },
+    "divider": { "style": "line" },
+    "skills": { "style": "badges" },
+    "statsCard": { "style": "terminal" },
+    "footer": { "scene": "Grid horizon with the sun setting, small palm silhouettes on both sides." }
+  },
+  "copy": {
+    "tone": "Laid-back retro cool, like an 80s radio host.",
+    "tagline": "Coding into the neon sunset since forever.",
+    "statsTitle": "SYSTEM STATUS",
+    "footerText": "Stay rad. See you next frame.",
+    "sectionTitles": { "about": "Now Playing", "skills": "Synth Rack", "stats": "System Status", "connect": "Tune In" },
+    "phrases": ["Now playing: {learning}", "Rewinding bugs since day one"]
+  },
+  "avoid": ["album covers", "band logos", "brand names inside the art"]
+}

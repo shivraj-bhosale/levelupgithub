@@ -5,7 +5,7 @@ into a themed GitHub profile: a profile README with animated SVG art, themed sta
 a matching bio/status, and manual-upload extras (avatar, repo preview images).
 
 The user runs this repo with their own Claude Code subscription. You (the agent) do the design
-work; the Node scripts in `scripts/` do the reliable, repeatable work.
+work; the Python package in `gitskin/` does the reliable, repeatable work.
 
 Read `docs/PRD.md` for the product, `docs/ROADMAP.md` for the current phase.
 
@@ -42,17 +42,27 @@ Read `docs/PRD.md` for the product, `docs/ROADMAP.md` for the current phase.
 - No automation of the GitHub web UI (avatar upload, pinning). Give the user step-by-step instructions instead.
 
 ## How design work is split
-- **Templates (code)** in `templates/` for things that must always render right: dividers,
-  skill badges, stats/streak cards, footers. Parameterised by `theme.json`.
-- **Freeform (Claude-written SVG)** for the hero banner and decorative art, validated by
-  `scripts/validate-svg.js` (Phase 2).
+- `themes/<name>/theme.json` = look and voice (schema: `schema/theme.schema.json`).
+  `profile.json` = the user's details (schema: `schema/profile.schema.json`, git-ignored;
+  `profile.example.json` is sample data).
+- **Templates (code)** in `gitskin/templates/` for things that must always render right: divider,
+  skills, stats card, plus fallback banner and footer. Parameterised by `theme.json`.
+- **Freeform (Claude-written SVG)** in `themes/<name>/art/` (`banner-dark.svg`, `banner-light.svg`,
+  optional `footer-*.svg`). When present they replace the template banner/footer.
+- `python -m gitskin render themes/<name>` builds everything into `themes/<name>/assets/` and
+  validates every file (`gitskin/validate_svg.py`). Never hand-edit files in `assets/`; edit `art/` or templates.
+- Use `/theme` (`.claude/commands/theme.md`) for the full flow.
 - Prefer simple bold shapes, silhouettes, glow, and motion over detailed figures —
   detailed characters are where hand-written SVG looks weakest.
 
 ## Code conventions
-- Node.js ≥ 20, plain JavaScript (CommonJS), **no dependencies unless they earn their place**.
-- Must work on Windows, macOS and Linux: use `path.join`, no shell-specific syntax in scripts.
+- Python ≥ 3.10, **standard library only** — no third-party packages unless they clearly earn their place.
+- One entry point: `python -m gitskin <command>` (`gitskin/__main__.py`). Add new commands there.
+- Must work on Windows, macOS and Linux: use `pathlib`, read/write files with `encoding="utf-8"`,
+  no shell-specific syntax. Call external tools with `subprocess.run([...])` (argument list, no `shell=True`).
 - Call GitHub only through the `gh` CLI (`gh api …`), so auth stays in `gh`.
+- Type hints and short docstrings on public functions; PEP 8 style, 4-space indents.
+- Tests use the built-in `unittest` (`python -m unittest`).
 - Scripts print clear ✔ / ✖ lines and a "how to fix" hint on failure.
 
 ## Project workflow

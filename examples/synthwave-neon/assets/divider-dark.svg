@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 32" width="1200" height="32" role="img" aria-label="Section divider">
+<style>.run{animation:run 3.00s ease-in-out infinite}@keyframes run{from{transform:translateX(-160px)}to{transform:translateX(1200px)}}</style>
+<defs><filter id="g" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#FF3DF2" stop-opacity="0"/><stop offset=".2" stop-color="#FF3DF2"/><stop offset=".8" stop-color="#7DF9FF"/><stop offset="1" stop-color="#7DF9FF" stop-opacity="0"/></linearGradient><linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#FF2E93" stop-opacity="0"/><stop offset=".5" stop-color="#FF2E93"/><stop offset="1" stop-color="#FF2E93" stop-opacity="0"/></linearGradient></defs>
+<rect x="0" y="15" width="1200" height="2" fill="url(#lg)"/><rect class="run" x="0" y="14" width="160" height="4" rx="2" fill="url(#hl)" filter="url(#g)"/>
+</svg>

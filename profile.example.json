@@ -1,0 +1,17 @@
+{
+  "$schema": "./schema/profile.schema.json",
+  "name": "Alex",
+  "login": "alex-example",
+  "role": "Java Developer",
+  "learning": "Kubernetes",
+  "about": [
+    "Building backend services with Spring Boot",
+    "Turning coffee into production-ready code"
+  ],
+  "skills": ["Java", "Spring Boot", "Docker", "Kubernetes", "PostgreSQL", "React", "AWS"],
+  "links": {
+    "website": "https://example.com",
+    "linkedin": "https://www.linkedin.com/in/example"
+  },
+  "stats": { "commits": 1248, "pullRequests": 183, "stars": 342, "streakDays": 47 }
+}

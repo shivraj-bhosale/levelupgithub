@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/theme.schema.json",
+  "version": 1,
+  "name": "anime-power-up",
+  "title": "Anime Power-Up",
+  "prompt": "Dragon Ball Z style: 90s action anime, hero powering up with a golden aura, energy beams, seven orange orbs, a green dragon, scouter power levels.",
+  "inspiration": "1990s cel-shaded action anime about martial artists powering up",
+  "mood": ["high energy", "determined", "epic", "loud"],
+  "palette": {
+    "dark":  { "background": "#0B1026", "surface": "#141B3A", "text": "#FFF3E0", "textMuted": "#A8B0D8", "primary": "#FFD700", "secondary": "#FF7A00", "accent": "#4FC3F7", "highlight": "#D32F2F" },
+    "light": { "background": "#FFF4E0", "surface": "#FFFFFF", "text": "#1A0D08", "textMuted": "#6B4A3A", "primary": "#C2410C", "secondary": "#1E3A8A", "accent": "#0277BD", "highlight": "#D32F2F" }
+  },
+  "typography": {
+    "heading": { "font": "impact", "weight": 900, "style": "slanted", "letterSpacing": 2, "uppercase": true },
+    "body": { "font": "arial-black" },
+    "mono": { "font": "consolas" }
+  },
+  "effects": { "animation": "intense", "glow": true, "texture": "none", "shapeLanguage": "angular" },
+  "motifs": [
+    { "name": "flame aura", "description": "Golden flickering flame shape wrapping a fighter silhouette, with rising sparks." },
+    { "name": "energy beam", "description": "Blue-white beam charged as a ball and fired in a straight line." },
+    { "name": "star orbs", "description": "Glossy orange crystal orbs with 1 to 7 small red stars inside." },
+    { "name": "serpent dragon", "description": "Long green eastern dragon with red fins coiling through clouds." },
+    { "name": "scouter readout", "description": "Green sci-fi HUD lens with reticle and power-level numbers." }
+  ],
+  "assets": {
+    "banner": { "heroArt": "drawn", "scene": "Spiky-haired fighter silhouette powering up on a rocky wasteland: golden flame aura, rising sparks, crackling lightning, floating rocks, speed lines. Slanted gold title on the right with the role underneath. Dark: stormy navy night. Light: warm sunset." },
+    "divider": { "style": "beam" },
+    "skills": { "style": "orbs" },
+    "statsCard": { "style": "hud" },
+    "footer": { "scene": "Green serpent dragon coiling across the bottom through clouds, whiskers swaying." }
+  },
+  "copy": {
+    "tone": "Upbeat, competitive hero voice. Training, power levels, transformations.",
+    "tagline": "Power level: OVER 9000 commits — and still training.",
+    "statsTitle": "SCOUTER // POWER LEVEL",
+    "footerText": "Thanks for visiting — keep training!",
+    "sectionTitles": { "about": "Training Log", "skills": "The Seven Skill Orbs", "stats": "Scouter Reading", "connect": "Summon Me" },
+    "phrases": ["Current training arc: {learning}", "Next transformation: Senior Engineer", "Rival: yesterday's version of me"]
+  },
+  "avoid": ["official logos", "character names inside the art", "official character likenesses", "screenshots or frames from the show"]
+}
