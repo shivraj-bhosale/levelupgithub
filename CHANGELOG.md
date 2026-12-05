@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1 — easier for newcomers
+- README rewritten as "Decorate your profile in 5 steps", with a screenshot of a full example
+  profile; developer details moved to the end.
+- New slash commands so plugin users never need the terminal: `/gitskin-setup` (check tools,
+  log in, create the profile repo, fill `profile.json`) and `/theme-extras` (avatar + repo images).
+- `readme-preview.html#dark` / `#light` forces a mode.
+- GitHub Actions bumped to `actions/checkout@v5` and `actions/setup-python@v6` (Node 24), in CI
+  and in the live-stats workflow.
+
 ## 1.0.0 — Phase 6: polish & release
 - Claude Code plugin: `.claude-plugin/plugin.json` + `marketplace.json`; `gitskin.py` launcher
   runs GitSkin from any folder and keeps your files there (`GITSKIN_HOME`).

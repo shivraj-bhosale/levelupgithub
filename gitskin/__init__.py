@@ -3,7 +3,7 @@
 import os
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 # repository root (the folder that contains gitskin/, schema/, examples/ …)
 ROOT = Path(__file__).resolve().parent.parent

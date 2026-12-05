@@ -65,7 +65,8 @@ Read `docs/PRD.md` for the product, `docs/ROADMAP.md` for the current phase.
   uploads them; never automate github.com). `/theme-tweak` changes an existing theme minimally.
 - `apply --live-stats` ships a GitHub Action pinned to an exact commit of this repo; never point
   it at a moving branch.
-- Use `/theme` (`.claude/commands/theme.md`) for the full flow.
+- Slash commands: `/gitskin-setup` (first run), `/theme`, `/theme-tweak`, `/theme-extras`,
+  `/theme-apply`, `/theme-revert`. Use `/theme` (`.claude/commands/theme.md`) for the full flow.
 - Prefer simple bold shapes, silhouettes, glow, and motion over detailed figures —
   detailed characters are where hand-written SVG looks weakest.
 

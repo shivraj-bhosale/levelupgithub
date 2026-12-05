@@ -34,7 +34,11 @@ With the plugin, your themes, `profile.json` and backups are kept in the folder 
 Code in. The examples below use `python -m gitskin` (inside the repo); the slash commands handle
 the plugin case for you.
 
-## 3. Log in to GitHub (once)
+## 3. Set up (once)
+
+The easy way: in Claude Code run `/gitskin-setup`. Claude does this whole step with you — checks
+your tools, walks you through the GitHub login, creates the profile repo after asking, and fills
+`profile.json`. Prefer to do it yourself? Here's what it runs:
 
 ```powershell
 gh auth login
@@ -57,7 +61,7 @@ Check everything:
 python -m gitskin check
 ```
 
-## 4. Your details
+### Your details
 
 ```powershell
 python -m gitskin fetch-user
@@ -67,7 +71,7 @@ This reads your public GitHub data into `profile.json` (it only reads; it change
 Open `profile.json` and adjust `role`, `skills`, `about` and `learning`. It's git-ignored and
 stays on your machine.
 
-## 5. Design a theme
+## 4. Design a theme
 
 In Claude Code:
 
@@ -79,7 +83,7 @@ Claude writes `themes/<name>/theme.json`, draws the banner and builds everything
 `themes/<name>/readme-preview.html` to see your profile exactly as GitHub will show it.
 Want changes? `/theme-tweak <name> warmer colours and less motion`.
 
-## 6. Publish (and undo)
+## 5. Publish (and undo)
 
 ```
 /theme-apply <name>
@@ -95,7 +99,9 @@ backed up to `backups/`. Changed your mind?
 That restores the exact previous state in one new commit. For fresh stats every day, ask Claude
 to publish with `--live-stats` (adds a small GitHub Action to your profile repo).
 
-## 7. Avatar and repo images
+## 6. Avatar and repo images
+
+In Claude Code: `/theme-extras <name>`, or in a terminal:
 
 ```powershell
 python -m gitskin extras themes/<name>

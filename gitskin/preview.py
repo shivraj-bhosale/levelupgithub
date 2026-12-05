@@ -109,7 +109,9 @@ function setMode(m){
   });
   document.querySelectorAll('.bar button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
 }
-setMode(matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+// readme-preview.html#light / #dark forces a mode (handy for screenshots)
+setMode(location.hash === '#light' || location.hash === '#dark' ? location.hash.slice(1)
+        : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 """
 
 
