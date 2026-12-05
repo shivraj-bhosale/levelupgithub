@@ -18,14 +18,14 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import ROOT, UPSTREAM
+from . import HOME, ROOT, UPSTREAM
 from . import live_stats as live
 from .compose import ASSETS, compose
 from .lib import github as gh
 from .lib.github import Api, GitHubError, Snapshot
 from .render import RenderError, load_profile, render
 
-BACKUPS = ROOT / "backups"
+BACKUPS = HOME / "backups"
 MODES = ("dark", "light")
 
 
@@ -72,7 +72,7 @@ def build_plan(theme_dir: str | Path, api: Api, profile_path: str | Path | None 
     if (ROOT / "examples").resolve() in theme_dir.resolve().parents:
         raise ApplyError("examples/ are built from sample data and can't be published. Copy the folder to "
                          f"themes/ first, e.g.  themes/{theme_dir.name}, then run build and apply on that copy.")
-    profile_file = Path(profile_path) if profile_path else ROOT / "profile.json"
+    profile_file = Path(profile_path) if profile_path else HOME / "profile.json"
     if not profile_file.exists():
         raise ApplyError(f"{profile_file} not found. Run first:  python -m gitskin fetch-user")
 

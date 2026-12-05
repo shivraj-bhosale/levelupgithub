@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Callable
 
-from . import ROOT
+from . import HOME, ROOT
 from .lib.schema import validate
 
 QUERY = """
@@ -141,7 +141,7 @@ def fetch(profile_path: Path, gh: GhRunner = run_gh, today: dt.date | None = Non
     notes = []
     existing = {}
     if profile_path.exists():
-        existing = json.loads(profile_path.read_text(encoding="utf-8"))
+        existing = json.loads(profile_path.read_text(encoding="utf-8-sig"))
         notes.append(f"kept your own name/role/skills/about/links from {profile_path.name}; refreshed stats and projects")
     profile = merge(existing, fetched)
     if not existing.get("role"):
@@ -149,7 +149,7 @@ def fetch(profile_path: Path, gh: GhRunner = run_gh, today: dt.date | None = Non
     if not existing.get("skills"):
         notes.append("skills guessed from your repos' languages — add frameworks/tools in profile.json")
 
-    schema = json.loads((ROOT / "schema" / "profile.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "schema" / "profile.schema.json").read_text(encoding="utf-8-sig"))
     errors = validate(schema, profile)
     if errors:
         raise FetchError("the merged profile is invalid:\n  " + "\n  ".join(errors))
@@ -165,7 +165,7 @@ def fetch_public(login: str, gh: GhRunner = run_gh, today: dt.date | None = None
 
 
 def main(out: str | None = None, dry_run: bool = False) -> int:
-    path = Path(out) if out else ROOT / "profile.json"
+    path = Path(out) if out else HOME / "profile.json"
     try:
         profile, notes = fetch(path)
     except FetchError as e:

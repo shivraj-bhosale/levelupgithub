@@ -3,6 +3,13 @@ description: Change an existing GitSkin theme in plain words ("more purple", "ca
 argument-hint: "<theme name> <what to change>"
 ---
 
+> **Running GitSkin.** If the current folder contains `gitskin/` (you're inside the GitSkin repo),
+> run the commands below exactly as written. Otherwise GitSkin is installed as a Claude Code
+> plugin: replace `python -m gitskin` with `python "${CLAUDE_PLUGIN_ROOT}/gitskin.py"` (same
+> arguments), and read `CLAUDE.md`, `schema/`, `examples/` and `gitskin/` from that plugin folder.
+> If `${CLAUDE_PLUGIN_ROOT}` wasn't replaced by a real path, find `gitskin.py` under
+> `~/.claude/plugins`. Your `themes/`, `profile.json` and `backups/` always stay in the current folder.
+
 Tweak an existing theme. The first word of the request is the theme folder name, the rest is what
 to change:
 

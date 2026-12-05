@@ -44,7 +44,7 @@ def latest_backup(backups: Path = BACKUPS) -> Path:
     """The newest backup that was applied and not yet reverted."""
     candidates = []
     for f in backups.glob("*/manifest.json"):
-        m = json.loads(f.read_text(encoding="utf-8"))
+        m = json.loads(f.read_text(encoding="utf-8-sig"))
         if m.get("state") == "applied":
             candidates.append((m["created"], f.parent))
     if not candidates:
@@ -55,7 +55,7 @@ def latest_backup(backups: Path = BACKUPS) -> Path:
 def build_plan(api: Api, folder: Path | None = None, force: bool = False, backups: Path = BACKUPS) -> RevertPlan:
     """Compare the backup with GitHub now. Read-only on GitHub."""
     folder = Path(folder) if folder else latest_backup(backups)
-    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8-sig"))
     if manifest.get("state") == "reverted":
         raise RevertError(f"{folder.name} was already reverted on {manifest.get('reverted')}")
     owner, repo = manifest["repo"].split("/")

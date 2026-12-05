@@ -12,7 +12,7 @@ from . import ROOT
 from .lib.color import contrast
 from .lib.schema import validate
 
-SCHEMA = json.loads((ROOT / "schema" / "theme.schema.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "theme.schema.json").read_text(encoding="utf-8-sig"))
 
 
 def resolve_theme_path(p: str | Path) -> Path:
@@ -26,7 +26,7 @@ def check_theme(file: str | Path) -> tuple[list[str], list[str], dict | None]:
     errors: list[str] = []
     warnings: list[str] = []
     try:
-        theme = json.loads(file.read_text(encoding="utf-8"))
+        theme = json.loads(file.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as e:
         return [f"cannot read JSON: {e}"], warnings, None
 
@@ -70,8 +70,12 @@ def check_theme(file: str | Path) -> tuple[list[str], list[str], dict | None]:
 
 def main(paths: list[str]) -> int:
     failed = 0
-    for arg in paths:
-        file = resolve_theme_path(arg)
+    files = []
+    for arg in paths:   # a theme folder, a theme.json, or a folder of theme folders (e.g. examples/)
+        d = Path(arg)
+        nested = sorted(d.glob("*/theme.json")) if d.is_dir() and not (d / "theme.json").exists() else []
+        files += nested or [resolve_theme_path(arg)]
+    for file in files:
         errors, warnings, _ = check_theme(file)
         print(f"{'✖' if errors else '✔'} {file}")
         for e in errors:

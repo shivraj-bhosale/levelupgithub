@@ -47,8 +47,8 @@ class Placeholders(unittest.TestCase):
         for f in (ROOT / "examples").glob("*/art/banner-*.svg"):
             with self.subTest(file=f"{f.parent.parent.name}/{f.name}"):
                 text = f.read_text(encoding="utf-8")
-                if "{{" in text:   # pixel-night-city draws its name as pixel shapes (known exception)
-                    self.assertNotIn("ALEX", text.upper().replace("{{", ""))
+                self.assertIn("{{", text)
+                self.assertNotIn("ALEX", text.upper())
 
 
 class ExamplesUseSampleProfile(unittest.TestCase):

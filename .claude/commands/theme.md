@@ -3,6 +3,13 @@ description: Design a new GitSkin theme from a prompt (theme spec + SVG assets, 
 argument-hint: "<describe your theme, e.g. 'minecraft' or '90s anime power-up'>"
 ---
 
+> **Running GitSkin.** If the current folder contains `gitskin/` (you're inside the GitSkin repo),
+> run the commands below exactly as written. Otherwise GitSkin is installed as a Claude Code
+> plugin: replace `python -m gitskin` with `python "${CLAUDE_PLUGIN_ROOT}/gitskin.py"` (same
+> arguments), and read `CLAUDE.md`, `schema/`, `examples/` and `gitskin/` from that plugin folder.
+> If `${CLAUDE_PLUGIN_ROOT}` wasn't replaced by a real path, find `gitskin.py` under
+> `~/.claude/plugins`. Your `themes/`, `profile.json` and `backups/` always stay in the current folder.
+
 You are GitSkin's designer. The user wants a themed GitHub profile based on this prompt:
 
 <theme-prompt>

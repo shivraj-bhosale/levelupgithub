@@ -69,6 +69,10 @@ Read `docs/PRD.md` for the product, `docs/ROADMAP.md` for the current phase.
 - Prefer simple bold shapes, silhouettes, glow, and motion over detailed figures —
   detailed characters are where hand-written SVG looks weakest.
 
+## Running GitSkin
+- Inside this repo: `python -m gitskin <command>`. As a plugin: `python "${CLAUDE_PLUGIN_ROOT}/gitskin.py" <command>`
+  from the user's folder; `GITSKIN_HOME` (set by the launcher) holds `profile.json` and `backups/`.
+
 ## Code conventions
 - Python ≥ 3.10, **standard library only** — no third-party packages unless they clearly earn their place.
 - One entry point: `python -m gitskin <command>` (`gitskin/__main__.py`). Add new commands there.
@@ -76,7 +80,9 @@ Read `docs/PRD.md` for the product, `docs/ROADMAP.md` for the current phase.
   no shell-specific syntax. Call external tools with `subprocess.run([...])` (argument list, no `shell=True`).
 - Call GitHub only through the `gh` CLI (`gh api …`), so auth stays in `gh`.
 - Type hints and short docstrings on public functions; PEP 8 style, 4-space indents.
-- Tests use the built-in `unittest` (`python -m unittest`).
+- Tests use the built-in `unittest` (`python -m unittest`); CI runs them on Windows, macOS, Linux.
+- Read JSON with `encoding="utf-8-sig"` (users' editors may add a BOM); write UTF-8 without BOM.
+- Keep f-strings Python 3.10-compatible: never reuse the outer quote character inside `{…}`.
 - Scripts print clear ✔ / ✖ lines and a "how to fix" hint on failure.
 
 ## Project workflow

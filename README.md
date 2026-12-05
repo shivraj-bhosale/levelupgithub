@@ -13,10 +13,10 @@ More in the [example gallery](examples/README.md).
 
 ## Status
 
-**Phases 0–5 done:** design a theme, generate its artwork, compose the profile README with your
-real GitHub data, preview it exactly as GitHub renders it, publish it with a backup and a
+**1.0 — all phases done.** Design a theme, generate its artwork, compose the profile README with
+your real GitHub data, preview it exactly as GitHub renders it, publish it with a backup and a
 one-command undo, keep the stats card fresh with a daily Action, and make a matching avatar and
-repo preview images.
+repo preview images. New here? Start with the [getting-started guide](docs/GETTING-STARTED.md).
 See the [roadmap](docs/ROADMAP.md).
 
 | Phase | What | Status |
@@ -28,7 +28,22 @@ See the [roadmap](docs/ROADMAP.md).
 | 3 | README composer + preview | ✅ |
 | 4 | Apply & revert | ✅ |
 | 5 | Avatar, extras, live stats | ✅ |
-| 6 | Polish & release | ⏳ next |
+| 6 | Polish & release (plugin, licence, docs, CI) | ✅ |
+
+## Install
+
+**As a Claude Code plugin** (use it from any folder; your files stay in that folder):
+
+```
+/plugin marketplace add shivraj-bhosale/levelupgithub
+/plugin install gitskin@gitskin
+```
+
+**Or clone it** and open the folder in Claude Code:
+
+```powershell
+git clone https://github.com/shivraj-bhosale/levelupgithub.git
+```
 
 ## Prerequisites
 
@@ -157,9 +172,11 @@ picture, for example one made with an image generator.
 
 ```
 CLAUDE.md              rules for the AI (safety, GitHub limits, original art only)
+.claude-plugin/        Claude Code plugin + marketplace manifests
+gitskin.py             launcher: run GitSkin from any folder (used by the plugin)
 AGENTS.md              same rules for other agents (e.g. Codex CLI)
 .claude/commands/      /theme, /theme-tweak, /theme-apply, /theme-revert
-docs/                  PRD and roadmap
+docs/                  getting-started guide, PRD and roadmap
 schema/                theme.json and profile.json schemas
 gitskin/               the Python package
   __main__.py          command-line entry point (python -m gitskin …)
@@ -188,4 +205,8 @@ examples/              five complete example themes
 - **Original art:** themes are *inspired by*, never copies. No logos, official characters or scraped images.
 - **Honest limits:** GitHub doesn't allow changing the avatar, pinned repos or contribution-graph colours
   through its API, so GitSkin generates the images (`extras`) and tells you where to upload them.
-- **No dependencies** unless they earn their place. Everything so far is the Python standard library.
+- **No dependencies** unless they earn their place. Everything is the Python standard library.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE). Changes per version: [CHANGELOG.md](CHANGELOG.md).

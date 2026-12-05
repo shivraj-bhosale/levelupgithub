@@ -1,6 +1,6 @@
 """Check SVG files against what GitHub will actually render in a README.
 
-    python -m gitskin validate-svg themes/my-theme/assets      (folder: every .svg)
+    python -m gitskin validate-svg themes/my-theme/assets      (folder: every .svg, subfolders too)
     python -m gitskin validate-svg banner.svg footer.svg
 """
 
@@ -75,8 +75,25 @@ def _collect(paths: list[str]) -> list[Path]:
     files: list[Path] = []
     for a in paths:
         p = Path(a)
-        files += sorted(p.glob("*.svg")) if p.is_dir() else [p]
+        files += sorted(p.rglob("*.svg")) if p.is_dir() else [p]   # subfolders too
     return files
+
+
+def _fill_placeholders(file: Path, svg: str) -> tuple[str, list[str]]:
+    """Freeform art keeps {{FIRST}}, {{fit:N}} … until render; fill them with sample data to check it."""
+    if "{{" not in svg:
+        return svg, []
+    import json
+
+    from . import ROOT
+    from .art import fill_art
+    theme_file = file.parent.parent / "theme.json"
+    if not theme_file.exists():
+        theme_file = ROOT / "examples" / "anime-power-up" / "theme.json"
+    theme = json.loads(theme_file.read_text(encoding="utf-8-sig"))
+    profile = json.loads((ROOT / "profile.example.json").read_text(encoding="utf-8"))
+    filled, errors, _ = fill_art(svg, theme, profile)
+    return filled, errors
 
 
 def main(paths: list[str]) -> int:
@@ -86,7 +103,9 @@ def main(paths: list[str]) -> int:
         return 2
     failed = 0
     for file in files:
-        errors, warnings, size = check_svg(file.read_text(encoding="utf-8"))
+        svg, placeholder_errors = _fill_placeholders(file, file.read_text(encoding="utf-8"))
+        errors, warnings, size = check_svg(svg)
+        errors = placeholder_errors + errors
         print(f"{'✖' if errors else '✔'} {file}  ({size / 1024:.1f} KB)")
         for e in errors:
             print(f"    error:   {e}")

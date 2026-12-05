@@ -3,6 +3,13 @@ description: Publish a GitSkin theme to the user's GitHub profile (dry run first
 argument-hint: "<theme folder name, e.g. anime-power-up>"
 ---
 
+> **Running GitSkin.** If the current folder contains `gitskin/` (you're inside the GitSkin repo),
+> run the commands below exactly as written. Otherwise GitSkin is installed as a Claude Code
+> plugin: replace `python -m gitskin` with `python "${CLAUDE_PLUGIN_ROOT}/gitskin.py"` (same
+> arguments), and read `CLAUDE.md`, `schema/`, `examples/` and `gitskin/` from that plugin folder.
+> If `${CLAUDE_PLUGIN_ROOT}` wasn't replaced by a real path, find `gitskin.py` under
+> `~/.claude/plugins`. Your `themes/`, `profile.json` and `backups/` always stay in the current folder.
+
 Publish the theme `themes/$ARGUMENTS/` to the user's GitHub profile. Follow `CLAUDE.md` —
 especially rule 1: **nothing is published without the user's explicit "yes" in this conversation.**
 

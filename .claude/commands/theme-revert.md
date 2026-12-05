@@ -3,6 +3,13 @@ description: Undo the last published GitSkin theme from its backup (dry run firs
 argument-hint: "[optional backup folder, e.g. backups/20261203-101500-anime-power-up]"
 ---
 
+> **Running GitSkin.** If the current folder contains `gitskin/` (you're inside the GitSkin repo),
+> run the commands below exactly as written. Otherwise GitSkin is installed as a Claude Code
+> plugin: replace `python -m gitskin` with `python "${CLAUDE_PLUGIN_ROOT}/gitskin.py"` (same
+> arguments), and read `CLAUDE.md`, `schema/`, `examples/` and `gitskin/` from that plugin folder.
+> If `${CLAUDE_PLUGIN_ROOT}` wasn't replaced by a real path, find `gitskin.py` under
+> `~/.claude/plugins`. Your `themes/`, `profile.json` and `backups/` always stay in the current folder.
+
 Restore the user's GitHub profile from a GitSkin backup. Follow `CLAUDE.md` — nothing changes on
 GitHub without the user's explicit "yes" in this conversation.
 

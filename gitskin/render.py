@@ -13,7 +13,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import ROOT
+from . import HOME, ROOT
 from .art import fill_art
 from .lib.schema import validate
 from .templates import TEMPLATES
@@ -47,12 +47,12 @@ def profile_for(theme_dir: str | Path, explicit: str | Path | None) -> str | Pat
 
 def load_profile(explicit: str | Path | None = None) -> tuple[dict, Path]:
     """Load and validate profile.json (or the given file, or the example profile)."""
-    candidates = [Path(explicit)] if explicit else [ROOT / "profile.json", ROOT / "profile.example.json"]
+    candidates = [Path(explicit)] if explicit else [HOME / "profile.json", ROOT / "profile.example.json"]
     file = next((f for f in candidates if f.exists()), None)
     if file is None:
         raise RenderError(f"profile not found: {' or '.join(map(str, candidates))}")
-    profile = json.loads(file.read_text(encoding="utf-8"))
-    schema = json.loads((ROOT / "schema" / "profile.schema.json").read_text(encoding="utf-8"))
+    profile = json.loads(file.read_text(encoding="utf-8-sig"))
+    schema = json.loads((ROOT / "schema" / "profile.schema.json").read_text(encoding="utf-8-sig"))
     errors = validate(schema, profile)
     if errors:
         raise RenderError(f"{file} is invalid:\n  " + "\n  ".join(errors))

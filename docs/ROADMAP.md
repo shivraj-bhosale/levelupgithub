@@ -112,5 +112,19 @@ emptied bio/status again. The dry run now shows the full plan even when a permis
 the repo's Actions tab → "GitSkin live stats" → Run workflow). Stats there count public
 contributions only.
 
-## Phase 6 — Polish & release
-**Work:** example gallery, docs, script tests, Claude Code plugin packaging, licence.
+## Phase 6 — Polish & release ✅ (v1.0.0)
+**Delivered:**
+- Claude Code plugin: `.claude-plugin/plugin.json` + `marketplace.json`
+  (`/plugin marketplace add shivraj-bhosale/levelupgithub`, `/plugin install gitskin@gitskin`).
+  `gitskin.py` launcher runs GitSkin from any folder; `GITSKIN_HOME` keeps `profile.json` and
+  `backups/` in the user's folder, so plugin updates never touch user data. Every slash command
+  explains how to run GitSkin in repo vs plugin mode.
+- Fixes found while polishing: `validate-svg` now fills art placeholders before checking (the
+  `/theme` art check failed on `{{fit:N}}` before); `validate` takes a folder of themes and
+  `validate-svg` checks subfolders; JSON files with a BOM (PowerShell 5.1) load.
+- pixel-night-city art uses text placeholders — no example hard-codes a name.
+- Docs: `docs/GETTING-STARTED.md`, refreshed example gallery, `CHANGELOG.md`, MIT `LICENSE`.
+- CI: `.github/workflows/tests.yml` runs the tests and validators on Windows, macOS and Linux with
+  Python 3.10 and 3.12. 74 tests.
+**Not verified here:** installing via `/plugin` (no Claude Code CLI on this machine) and the
+CI run itself (check the repo's Actions tab after the push).

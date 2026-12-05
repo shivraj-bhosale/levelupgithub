@@ -25,24 +25,37 @@ Each folder also has the full profile `README.md` that GitSkin composed for it, 
 
 ## Synthwave neon
 <img src="synthwave-neon/assets/banner-dark.svg" width="100%" alt="Synthwave banner">
+<img src="synthwave-neon/assets/divider-dark.svg" width="100%" alt="">
 <img src="synthwave-neon/assets/skills-dark.svg" width="100%" alt="Skills">
+<p align="center"><img src="synthwave-neon/assets/stats-dark.svg" width="70%" alt="Stats"></p>
 
 ## Pixel night city
 <img src="pixel-night-city/assets/banner-dark.svg" width="100%" alt="Pixel-art night city banner">
+<img src="pixel-night-city/assets/divider-dark.svg" width="100%" alt="">
 <img src="pixel-night-city/assets/skills-dark.svg" width="100%" alt="Skills">
+<p align="center"><img src="pixel-night-city/assets/stats-dark.svg" width="70%" alt="Stats"></p>
 
 ## Blocky craft
 <img src="blocky-craft/assets/banner-dark.svg" width="100%" alt="Blocky craft banner">
+<img src="blocky-craft/assets/divider-dark.svg" width="100%" alt="">
 <img src="blocky-craft/assets/skills-dark.svg" width="100%" alt="Skills">
+<p align="center"><img src="blocky-craft/assets/stats-dark.svg" width="70%" alt="Stats"></p>
 
-## Candy land
+## Candy land (light mode)
 <img src="candy-land/assets/banner-light.svg" width="100%" alt="Candy land banner">
+<img src="candy-land/assets/divider-light.svg" width="100%" alt="">
 <img src="candy-land/assets/skills-light.svg" width="100%" alt="Skills">
+<p align="center"><img src="candy-land/assets/stats-light.svg" width="70%" alt="Stats"></p>
+
+Every theme also makes a matching avatar and repo social-preview cards:
+`python -m gitskin extras examples/<name>` (written to `extras/`, git-ignored).
 
 ## What the examples taught us
 - Geometric, neon, pixel-art and UI-style art come out very well as code.
 - Detailed human characters are weak. That's why themes can use a **user-image** hero instead.
 - The template banner (blocky-craft, candy-land) is a safe fallback. Claude-drawn art is what makes a theme special.
+- Names in art are placeholders (`{{FIRST}}`, `{{fit:N}}`), so the same art works for anyone. Even the
+  pixel-city sign is real text now, in a mono font with a pixel glow.
 
 ## Regenerating
 ```powershell
