@@ -64,12 +64,31 @@ run `python -m gitskin check` until it shows no ✖.
 (render warns about it). Contribution counts are GitHub's own: only commits on a repo's default
 branch count, and private work only if "private contributions" is enabled in GitHub settings.
 
-## Phase 4 — Apply & revert
+## Phase 4 — Apply & revert ✅
 **You prepare:** `gh` installed and logged in; `gh auth refresh -s user` (to update bio/status);
 a public repo named exactly like your username (`gh repo create <username> --public --add-readme`); decide whether to test on a secondary GitHub account first (recommended).
-**Work:** `gitskin/apply.py` (backup → commit → bio/status), `gitskin/revert.py`,
-`/theme-apply`, `/theme-revert`. Dry-run unless `--yes`.
-**Done when:** apply → revert round-trips your profile exactly.
+**Delivered:**
+- `apply` (`gitskin/apply.py`): rebuilds the theme with `profile.json`, compares it with the
+  profile repo by git blob id, and prints the plan (files added/updated/unchanged, bio, status).
+  Dry run unless `--yes`. With `--yes`: back up every file it will overwrite plus bio and status to
+  `backups/<time>-<theme>/` (with `manifest.json`), then one commit via the Git Data API
+  (blobs → tree → commit → fast-forward the branch, never forced), then bio, then status. Each
+  step is recorded so a partial failure can still be undone.
+- `revert` (`gitskin/revert.py`): restores the latest (or `--backup`) applied backup in one new
+  commit — previous files back, theme-added files removed — then bio and status. Reports
+  "exact" when the repo tree equals the pre-apply tree. Stops if you edited GitSkin's files,
+  bio or status afterwards (`--force` overrides).
+- Guards: refuses `examples/` (sample data), a `profile.json` login that isn't the gh account,
+  bio/status changes without the `user` scope, a missing or empty profile repo; warns on a private one.
+- Theme schema: optional `copy.bio` (≤160 chars, `{role}` `{learning}` `{name}`) and
+  `copy.status` (`emoji`, `message`). Without them bio/status are left alone.
+- `/theme-apply`, `/theme-revert`: dry run → explain → ask → `--yes` only after the user's yes.
+- `gitskin/lib/github.py`: all GitHub calls through `gh api`. 9 tests against an in-memory fake
+  GitHub with real git blob ids, including the exact round trip (58 tests total).
+**Confirmed live:** published to a real profile (README, 10 SVGs, bio, status; all images load on
+github.com), re-apply was a no-op, then revert restored the repo to the identical tree hash and
+emptied bio/status again. The dry run now shows the full plan even when a permission is missing
+(listed as a blocker that only stops `--yes`).
 
 ## Phase 5 — Extras
 **Work:** avatar PNG export (may add one image library, e.g. `resvg-py` or Pillow), repo social-preview images + upload guide, `/theme-tweak`,

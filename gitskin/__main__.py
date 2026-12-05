@@ -48,6 +48,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--offline", action="store_true")
     p.add_argument("--open", action="store_true")
 
+    p = sub.add_parser("apply", help="publish a theme to your GitHub profile (dry run unless --yes)")
+    p.add_argument("theme_dir")
+    p.add_argument("--profile", help="profile JSON (default: profile.json)")
+    p.add_argument("--yes", action="store_true", help="really publish (after backing up)")
+
+    p = sub.add_parser("revert", help="undo the last apply from its backup (dry run unless --yes)")
+    p.add_argument("--backup", help="backup folder (default: the latest applied one)")
+    p.add_argument("--yes", action="store_true", help="really restore")
+    p.add_argument("--force", action="store_true", help="restore even if you edited things after applying")
+
     args = parser.parse_args(argv)
 
     # import lazily so `check` works even if a later module has a problem
@@ -84,6 +94,12 @@ def main(argv: list[str] | None = None) -> int:
             if code:
                 return code
         return 0
+    if args.command == "apply":
+        from .apply import main as run
+        return run(args.theme_dir, args.profile, args.yes)
+    if args.command == "revert":
+        from .revert import main as run
+        return run(args.backup, args.yes, args.force)
     return 2
 
 

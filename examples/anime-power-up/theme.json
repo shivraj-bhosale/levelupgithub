@@ -36,6 +36,8 @@
     "statsTitle": "SCOUTER // POWER LEVEL",
     "footerText": "Thanks for visiting — keep training!",
     "sectionTitles": { "about": "Training Log", "skills": "The Seven Skill Orbs", "stats": "Scouter Reading", "connect": "Summon Me", "projects": "Missions Completed" },
+    "bio": "{role} · always training · power level rising ⚡",
+    "status": { "emoji": ":zap:", "message": "Training arc in progress" },
     "phrases": ["Current training arc: {learning}", "Next transformation: Senior Engineer", "Rival: yesterday's version of me"]
   },
   "avoid": ["official logos", "character names inside the art", "official character likenesses", "screenshots or frames from the show"]

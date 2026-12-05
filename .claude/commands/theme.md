@@ -28,6 +28,8 @@ logos, character names and likenesses under `avoid`.
    - Palette: both `dark` and `light`; `text` must be readable on `background` and `surface`.
    - `assets.*.style`: pick the template styles that fit best.
    - `copy`: write in the theme's voice. `{learning}` in phrases is replaced with the user's current topic.
+     Optionally add `copy.bio` (≤160 characters; `{role}`, `{learning}`, `{name}` are filled in) and
+     `copy.status` (`{"emoji": ":zap:", "message": "…"}`) — `/theme-apply` sets them on GitHub.
 3. Validate and fix until it passes:
    ```
    python -m gitskin validate themes/<name>
@@ -73,4 +75,4 @@ Also add a themed `copy.sectionTitles.projects` title when you write theme.json.
 ## Step 5 — Tell the user
 Summarise the theme in a few lines (palette, motifs, chosen styles, tone), point them to
 `themes/<name>/readme-preview.html`, and offer to tweak anything. If `profile.json` doesn't
-exist, suggest `python -m gitskin fetch-user` so the README uses their real GitHub data. Do not commit, push, or call the GitHub API.
+exist, suggest `python -m gitskin fetch-user` so the README uses their real GitHub data. Do not commit, push, or call the GitHub API. To publish later, the user runs `/theme-apply <name>`.

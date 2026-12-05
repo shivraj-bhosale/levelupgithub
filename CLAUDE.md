@@ -58,6 +58,9 @@ Read `docs/PRD.md` for the product, `docs/ROADMAP.md` for the current phase.
 - `python -m gitskin compose` writes `themes/<name>/README.md` (images via `<picture>`, paths `./assets/…`);
   `preview` renders it as a profile page; `build` = render + compose + preview.
 - `python -m gitskin fetch-user` fills `profile.json` from GitHub (read-only GraphQL via `gh`).
+- `python -m gitskin apply themes/<name>` is a dry run; only run it with `--yes` after the user
+  approved the printed plan in this conversation (`/theme-apply`). `revert` works the same way
+  (`/theme-revert`). Backups live in `backups/` (git-ignored); never delete or edit them.
 - Use `/theme` (`.claude/commands/theme.md`) for the full flow.
 - Prefer simple bold shapes, silhouettes, glow, and motion over detailed figures —
   detailed characters are where hand-written SVG looks weakest.

@@ -13,9 +13,9 @@ More in the [example gallery](examples/README.md).
 
 ## Status
 
-**Phases 0–3 done:** you can design a theme, generate its artwork, compose the full profile
-README with your real GitHub data and preview it exactly as GitHub renders it. Publishing to
-GitHub comes in Phase 4.
+**Phases 0–4 done:** you can design a theme, generate its artwork, compose the full profile
+README with your real GitHub data, preview it exactly as GitHub renders it, and publish it to
+your profile with a backup and a one-command undo (tested live: undo restores the repo exactly).
 See the [roadmap](docs/ROADMAP.md).
 
 | Phase | What | Status |
@@ -25,8 +25,8 @@ See the [roadmap](docs/ROADMAP.md).
 | 2 | SVG assets (templates, Claude art, validator) | ✅ |
 | 2.5 | Port from Node.js to Python | ✅ |
 | 3 | README composer + preview | ✅ |
-| 4 | Apply & revert | ⏳ next |
-| 5 | Avatar, extras, live stats | — |
+| 4 | Apply & revert | ✅ |
+| 5 | Avatar, extras, live stats | ⏳ next |
 | 6 | Polish & release | — |
 
 ## Prerequisites
@@ -46,7 +46,7 @@ Check your setup. It prints ✔ / ! / ✖ with a "how to fix" line, and never ch
 python -m gitskin check
 ```
 
-## Use it now (Phases 1–3)
+## Use it now
 
 1. **Your details:** fill `profile.json` from your GitHub account (read-only, needs `gh`):
    ```powershell
@@ -68,6 +68,30 @@ python -m gitskin check
    look on your GitHub profile page, with a Dark/Light switch. With `gh` installed it's rendered by
    GitHub itself (exact); without it, by a built-in renderer (close, but approximate).
 
+4. **Publish it** (optional, needs the two one-time steps below): in Claude Code run
+   `/theme-apply <name>`. Claude shows exactly what will change and asks you first. Or by hand:
+   ```powershell
+   python -m gitskin apply themes/<name>
+   ```
+   That's a dry run: it lists the files, bio and status it would change and changes nothing.
+   Add `--yes` to publish. Your current README, bio and status are saved in `backups/` first.
+5. **Undo it:** `/theme-revert`, or `python -m gitskin revert` (dry run) then `--yes`. It restores
+   the exact previous files, bio and status in one new commit. If you edited things after
+   publishing, it stops and lists them instead of overwriting.
+
+Before your first publish (once):
+
+```powershell
+gh auth refresh -s user
+```
+
+```powershell
+gh repo create <your-username> --public --add-readme
+```
+
+The first lets GitSkin change your bio and status. The second creates the special repo whose
+README GitHub shows on your profile page.
+
 Changed something by hand (profile.json, theme.json, art)? Rebuild:
 
 ```powershell
@@ -88,6 +112,8 @@ Everything runs through one entry point: `python -m gitskin <command>`.
 | `python -m gitskin compose themes/<name>` | Writes the profile `README.md` for the theme |
 | `python -m gitskin preview themes/<name>` | Renders `readme-preview.html` (`--offline`, `--open`) |
 | `python -m gitskin build themes/<name>` | render + compose + preview in one go |
+| `python -m gitskin apply themes/<name>` | Shows what publishing would change; `--yes` backs up and publishes |
+| `python -m gitskin revert` | Shows what undo would restore; `--yes` restores the latest backup (`--backup`, `--force`) |
 | `python -m unittest` | Runs the test suite |
 
 ### How a theme is built
@@ -101,7 +127,16 @@ Everything runs through one entry point: `python -m gitskin <command>`.
          │                           (every file checked against GitHub's rules)
          ├─► themes/<name>/README.md the profile README (light/dark images via <picture>)
          └─► themes/<name>/readme-preview.html   how it will look on GitHub
+/theme-apply <name>   (python -m gitskin apply … --yes, after you approve)
+   ├─► backups/<time>-<name>/       your old README, assets, bio, status
+   └─► <you>/<you> repo             README.md + assets/*.svg in one normal commit; bio + status
+/theme-revert         puts the backup back exactly
 ```
+
+**How publishing stays safe:** GitSkin only touches `README.md` and the ten `assets/*.svg` files
+in your `<username>/<username>` repo (other files are left alone), plus your bio and status if
+the theme sets them. It never force-pushes: if someone pushes at the same moment, it stops. It
+works through `gh` and GitHub's API, so your token stays inside `gh` and no clone is needed.
 
 The divider, skills and stats card come from code templates, so they always render correctly.
 The banner is drawn by Claude, which is what gives each theme its personality. If Claude's art is
@@ -113,7 +148,7 @@ picture, for example one made with an image generator.
 ```
 CLAUDE.md              rules for the AI (safety, GitHub limits, original art only)
 AGENTS.md              same rules for other agents (e.g. Codex CLI)
-.claude/commands/      /theme slash command
+.claude/commands/      /theme, /theme-apply, /theme-revert
 docs/                  PRD and roadmap
 schema/                theme.json and profile.json schemas
 gitskin/               the Python package
@@ -125,11 +160,14 @@ gitskin/               the Python package
   render.py            builds a theme's assets
   compose.py           writes the profile README.md
   preview.py           renders the README as a profile page
-  lib/                 fonts, colours, schema validator, SVG helpers
+  apply.py             backup + publish (dry run unless --yes)
+  revert.py            restore from a backup (dry run unless --yes)
+  lib/                 fonts, colours, schema validator, SVG helpers, GitHub API (github.py)
   templates/           divider, skills, stats, banner, footer, decorations
 tests/                 python -m unittest
 profile.example.json   sample personal details (copy to profile.json)
 themes/                your generated themes (git-ignored)
+backups/               what apply replaced, for revert (git-ignored)
 examples/              five complete example themes
 ```
 
