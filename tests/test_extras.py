@@ -1,5 +1,7 @@
 """Phase 5 tests: extras (avatar, social previews) and live stats. Run with: python -m unittest"""
 
+import contextlib
+import io
 import json
 import shutil
 import tempfile
@@ -84,7 +86,9 @@ class LiveStats(unittest.TestCase):
             calls.append(args)
             return {"data": {"user": fake_viewer()}}
         out = Path(tempfile.mkdtemp(prefix="gitskin-"))
-        self.assertEqual(live_stats.main(str(THEMES[0] / "theme.json"), "octo-tester", str(out), gh=gh), 0)
+        with contextlib.redirect_stdout(io.StringIO()) as printed:     # ✔ marks can't go to a cp1252 console
+            self.assertEqual(live_stats.main(str(THEMES[0] / "theme.json"), "octo-tester", str(out), gh=gh), 0)
+        self.assertIn("updated", printed.getvalue())
         self.assertIn("login=octo-tester", calls[0])
         svg = (out / "stats-dark.svg").read_text(encoding="utf-8")
         self.assertIn("812", svg)                                      # commits from the fake user
