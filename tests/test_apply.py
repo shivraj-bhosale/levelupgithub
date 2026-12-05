@@ -62,6 +62,8 @@ class FakeGitHub:
     def __call__(self, method: str, path: str, body=None):
         self.calls.append((method, path, json.dumps(body) if body else ""))
         base = f"repos/{LOGIN}/{LOGIN}"
+        if path.endswith("/commits/HEAD") and not path.startswith(base):
+            return {"sha": "0123456789abcdef0123456789abcdef01234567"}      # the GitSkin repo
         if path == "user":
             if method == "PATCH":
                 self.bio = body["bio"]
@@ -221,6 +223,20 @@ class ApplyRevert(unittest.TestCase):
         with self.assertRaisesRegex(apply.ApplyError, "gh repo create"):
             self.plan()
         self.assertEqual(self.gh.writes(), [])
+
+    def test_live_stats_adds_pinned_workflow_and_revert_tolerates_its_commits(self):
+        start_tree = self.gh.commits[self.gh.head]["tree"]
+        plan = self.plan(live_stats=True)
+        workflow = plan.files[".github/workflows/gitskin-live-stats.yml"].decode()
+        self.assertIn("ref: 0123456789abcdef0123456789abcdef01234567", workflow)
+        self.assertIn("permissions:\n  contents: write", workflow)
+        self.assertIn(".gitskin/theme.json", plan.files)
+        apply.execute(plan, self.gh, self.backups)
+        self.gh.push_outside_gitskin("assets/stats-dark.svg", b"<svg>fresh numbers</svg>")   # the Action ran
+        rplan = revert.build_plan(self.gh, backups=self.backups)
+        self.assertEqual(rplan.conflicts, [])
+        self.assertTrue(revert.execute(rplan, self.gh))
+        self.assertEqual(self.gh.commits[self.gh.head]["tree"], start_tree)
 
     def test_someone_pushing_meanwhile_stops_the_commit(self):
         plan = self.plan()

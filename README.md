@@ -13,9 +13,10 @@ More in the [example gallery](examples/README.md).
 
 ## Status
 
-**Phases 0–4 done:** you can design a theme, generate its artwork, compose the full profile
-README with your real GitHub data, preview it exactly as GitHub renders it, and publish it to
-your profile with a backup and a one-command undo (tested live: undo restores the repo exactly).
+**Phases 0–5 done:** design a theme, generate its artwork, compose the profile README with your
+real GitHub data, preview it exactly as GitHub renders it, publish it with a backup and a
+one-command undo, keep the stats card fresh with a daily Action, and make a matching avatar and
+repo preview images.
 See the [roadmap](docs/ROADMAP.md).
 
 | Phase | What | Status |
@@ -26,8 +27,8 @@ See the [roadmap](docs/ROADMAP.md).
 | 2.5 | Port from Node.js to Python | ✅ |
 | 3 | README composer + preview | ✅ |
 | 4 | Apply & revert | ✅ |
-| 5 | Avatar, extras, live stats | ⏳ next |
-| 6 | Polish & release | — |
+| 5 | Avatar, extras, live stats | ✅ |
+| 6 | Polish & release | ⏳ next |
 
 ## Prerequisites
 
@@ -79,6 +80,13 @@ python -m gitskin check
    the exact previous files, bio and status in one new commit. If you edited things after
    publishing, it stops and lists them instead of overwriting.
 
+6. **Avatar and repo images:** `python -m gitskin extras themes/<name>` makes a themed avatar
+   and a social-preview card per project (SVG + PNG) in `themes/<name>/extras/`, with
+   `UPLOAD.md` explaining where to upload each one (GitHub doesn't let apps set them).
+7. **Change something:** `/theme-tweak <name> make it more purple and calmer`.
+8. **Fresh stats every day (optional):** publish with `--live-stats`. A small GitHub Action in your
+   profile repo re-renders only the stats card each night (public contributions only).
+
 Before your first publish (once):
 
 ```powershell
@@ -112,8 +120,10 @@ Everything runs through one entry point: `python -m gitskin <command>`.
 | `python -m gitskin compose themes/<name>` | Writes the profile `README.md` for the theme |
 | `python -m gitskin preview themes/<name>` | Renders `readme-preview.html` (`--offline`, `--open`) |
 | `python -m gitskin build themes/<name>` | render + compose + preview in one go |
-| `python -m gitskin apply themes/<name>` | Shows what publishing would change; `--yes` backs up and publishes |
+| `python -m gitskin extras themes/<name>` | Avatar + repo social-preview images (SVG/PNG) and an upload guide |
+| `python -m gitskin apply themes/<name>` | Shows what publishing would change; `--yes` backs up and publishes; `--live-stats` adds the daily stats Action |
 | `python -m gitskin revert` | Shows what undo would restore; `--yes` restores the latest backup (`--backup`, `--force`) |
+| `python -m gitskin live-stats <theme.json> --login <you>` | Re-renders only the stats card (what the Action runs) |
 | `python -m unittest` | Runs the test suite |
 
 ### How a theme is built
@@ -148,7 +158,7 @@ picture, for example one made with an image generator.
 ```
 CLAUDE.md              rules for the AI (safety, GitHub limits, original art only)
 AGENTS.md              same rules for other agents (e.g. Codex CLI)
-.claude/commands/      /theme, /theme-apply, /theme-revert
+.claude/commands/      /theme, /theme-tweak, /theme-apply, /theme-revert
 docs/                  PRD and roadmap
 schema/                theme.json and profile.json schemas
 gitskin/               the Python package
@@ -162,6 +172,8 @@ gitskin/               the Python package
   preview.py           renders the README as a profile page
   apply.py             backup + publish (dry run unless --yes)
   revert.py            restore from a backup (dry run unless --yes)
+  extras.py            avatar + social previews (PNG via headless Edge/Chrome)
+  live_stats.py        stats card refresh + the GitHub Action it ships
   lib/                 fonts, colours, schema validator, SVG helpers, GitHub API (github.py)
   templates/           divider, skills, stats, banner, footer, decorations
 tests/                 python -m unittest
@@ -175,5 +187,5 @@ examples/              five complete example themes
 - **Safe by default:** dry-run, backup first, explicit approval before publishing.
 - **Original art:** themes are *inspired by*, never copies. No logos, official characters or scraped images.
 - **Honest limits:** GitHub doesn't allow changing the avatar, pinned repos or contribution-graph colours
-  through its API, so GitSkin generates those images and tells you where to upload them.
+  through its API, so GitSkin generates the images (`extras`) and tells you where to upload them.
 - **No dependencies** unless they earn their place. Everything so far is the Python standard library.

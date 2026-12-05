@@ -25,3 +25,6 @@ Thumbs.db
 .vscode/
 .idea/
 **/readme-preview.html
+
+# extras (avatar/social PNGs) are personal; regenerate with python -m gitskin extras
+**/extras/

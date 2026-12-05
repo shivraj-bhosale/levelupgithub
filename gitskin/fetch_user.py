@@ -38,6 +38,10 @@ query {
 }
 """
 
+# Same fields for any user by login (used by the live-stats GitHub Action, where the token
+# belongs to the Action, not to you — so only PUBLIC contributions are counted there).
+USER_QUERY = QUERY.replace("query {", "query($login: String!) {", 1).replace("viewer {", "user(login: $login) {", 1)
+
 GhRunner = Callable[[list[str]], dict]
 
 
@@ -150,6 +154,14 @@ def fetch(profile_path: Path, gh: GhRunner = run_gh, today: dt.date | None = Non
     if errors:
         raise FetchError("the merged profile is invalid:\n  " + "\n  ".join(errors))
     return profile, notes
+
+
+def fetch_public(login: str, gh: GhRunner = run_gh, today: dt.date | None = None) -> dict:
+    """Profile fields (name, login, stats, projects…) for any user, from public data."""
+    data = gh(["api", "graphql", "-f", f"query={USER_QUERY}", "-F", f"login={login}"])
+    if data.get("errors") or not (data.get("data") or {}).get("user"):
+        raise FetchError("GitHub returned errors: " + "; ".join(e.get("message", "?") for e in data.get("errors", [])))
+    return from_github(data["data"]["user"], today or dt.date.today())
 
 
 def main(out: str | None = None, dry_run: bool = False) -> int:

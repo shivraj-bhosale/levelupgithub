@@ -18,7 +18,8 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import ROOT
+from . import ROOT, UPSTREAM
+from . import live_stats as live
 from .compose import ASSETS, compose
 from .lib import github as gh
 from .lib.github import Api, GitHubError, Snapshot
@@ -46,6 +47,7 @@ class Plan:
     change_status: bool = False
     warnings: list[str] = field(default_factory=list)
     blockers: list[str] = field(default_factory=list)   # shown in the dry run; stop --yes
+    live_stats: bool = False
 
     @property
     def empty(self) -> bool:
@@ -64,7 +66,7 @@ def fill_bio(template: str, profile: dict) -> str:
 
 
 def build_plan(theme_dir: str | Path, api: Api, profile_path: str | Path | None = None,
-               scopes: list[str] | None = None) -> Plan:
+               scopes: list[str] | None = None, live_stats: bool = False) -> Plan:
     """Rebuild the theme with your profile and compare it with GitHub. Read-only on GitHub."""
     theme_dir = Path(theme_dir)
     if (ROOT / "examples").resolve() in theme_dir.resolve().parents:
@@ -96,8 +98,16 @@ def build_plan(theme_dir: str | Path, api: Api, profile_path: str | Path | None 
     wanted = {"README.md": readme.encode("utf-8")}
     for path in managed_paths()[1:]:
         wanted[path] = (out_dir / Path(path).name).read_bytes()
+    if live_stats:
+        try:
+            ref = api("GET", f"repos/{UPSTREAM}/commits/HEAD", None)["sha"]
+        except GitHubError as e:
+            raise ApplyError(f"live stats need the public GitSkin repo {UPSTREAM} (set GITSKIN_UPSTREAM for a fork): {e}") from e
+        wanted[live.WORKFLOW_PATH] = live.workflow(ref).encode("utf-8")
+        wanted[live.THEME_PATH] = (json.dumps(theme, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     files = {p: data for p, data in wanted.items() if snap.files.get(p, (None,))[0] != gh.blob_sha(data)}
     plan = Plan(theme, login, snap, files, [p for p in wanted if p not in files], bio_before=bio)
+    plan.live_stats = live_stats
 
     if "bio" in theme["copy"]:
         new_bio = fill_bio(theme["copy"]["bio"], profile)
@@ -160,6 +170,7 @@ def execute(plan: Plan, api: Api, backups: Path = BACKUPS, now: dt.datetime | No
         "branch": plan.snap.branch, "created": now.isoformat(timespec="seconds"),
         "before": {"commit": plan.snap.commit, "tree": plan.snap.tree},
         "files": files,
+        "live": list(live.STATS_PATHS) if plan.live_stats else [],   # the Action may change these
         "bio": {"before": plan.bio_before, "after": plan.bio_after} if plan.bio_after is not None else None,
         "status": {"before": plan.status_before, "after": plan.status_after} if plan.change_status else None,
         "done": {"files": False, "bio": False, "status": False},
@@ -189,9 +200,9 @@ def execute(plan: Plan, api: Api, backups: Path = BACKUPS, now: dt.datetime | No
     return folder
 
 
-def main(theme_dir: str, profile: str | None = None, yes: bool = False) -> int:
+def main(theme_dir: str, profile: str | None = None, yes: bool = False, live_stats: bool = False) -> int:
     try:
-        plan = build_plan(theme_dir, gh.gh_api, profile)
+        plan = build_plan(theme_dir, gh.gh_api, profile, live_stats=live_stats)
     except ApplyError as e:
         print(f"✖ {e}")
         return 1

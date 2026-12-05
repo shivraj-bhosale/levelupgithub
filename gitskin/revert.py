@@ -76,7 +76,7 @@ def build_plan(api: Api, folder: Path | None = None, force: bool = False, backup
             now_sha = snap.files.get(path, (None,))[0]
             if now_sha == rec["before"]:
                 continue                                   # already as it was
-            if now_sha != rec["after"]:
+            if now_sha != rec["after"] and path not in manifest.get("live", []):   # live stats change by design
                 plan.conflicts.append(f"{path} was changed after GitSkin applied it")
             if rec["before"] is None:
                 plan.files[path] = None

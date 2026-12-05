@@ -61,6 +61,10 @@ Read `docs/PRD.md` for the product, `docs/ROADMAP.md` for the current phase.
 - `python -m gitskin apply themes/<name>` is a dry run; only run it with `--yes` after the user
   approved the printed plan in this conversation (`/theme-apply`). `revert` works the same way
   (`/theme-revert`). Backups live in `backups/` (git-ignored); never delete or edit them.
+- `python -m gitskin extras themes/<name>` makes the avatar and repo social previews (the user
+  uploads them; never automate github.com). `/theme-tweak` changes an existing theme minimally.
+- `apply --live-stats` ships a GitHub Action pinned to an exact commit of this repo; never point
+  it at a moving branch.
 - Use `/theme` (`.claude/commands/theme.md`) for the full flow.
 - Prefer simple bold shapes, silhouettes, glow, and motion over detailed figures —
   detailed characters are where hand-written SVG looks weakest.

@@ -1,6 +1,6 @@
 """Stats card, 760x300. Styles: hud | terminal | card.
 
-Numbers come from profile["stats"] (demo values until Phase 5 fills them from GitHub).
+Numbers come from profile["stats"] (fetch-user, or daily via live-stats).
 """
 
 import re

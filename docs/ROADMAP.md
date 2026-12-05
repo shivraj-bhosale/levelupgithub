@@ -90,9 +90,27 @@ github.com), re-apply was a no-op, then revert restored the repo to the identica
 emptied bio/status again. The dry run now shows the full plan even when a permission is missing
 (listed as a blocker that only stops `--yes`).
 
-## Phase 5 — Extras
-**Work:** avatar PNG export (may add one image library, e.g. `resvg-py` or Pillow), repo social-preview images + upload guide, `/theme-tweak`,
-optional GitHub Action for live stats (replaces flaky public card services).
+## Phase 5 — Extras ✅
+**You prepare:** nothing new. For PNGs, Edge, Chrome or Chromium installed (Edge ships with Windows).
+**Delivered:**
+- `extras` (`gitskin/extras.py`): themed avatar (500×500, content inside GitHub's circle crop) and a
+  social-preview card (1280×640) per project, as SVG and PNG, plus `UPLOAD.md` (avatar, social
+  preview and pinned-repo steps) and `index.html` (gallery with canvas "Download PNG" buttons).
+  PNGs come from a headless Edge/Chrome/Chromium screenshot — no image library needed, so the
+  project stays standard-library only. `art/avatar.svg` (with placeholders) overrides the template.
+  Extras are static (animation off) and git-ignored (personal).
+- `/theme-tweak`: small plain-language changes to an existing theme (palette, fonts, effects,
+  styles, copy, art) → validate → rebuild → list what changed.
+- Live stats: `apply --live-stats` adds `.github/workflows/gitskin-live-stats.yml` and
+  `.gitskin/theme.json` to the profile repo. The daily Action checks out this repo **pinned to an
+  exact commit**, runs `python -m gitskin live-stats` (public data via the Action's own token) and
+  commits only `assets/stats-*.svg` when they change. Revert removes both files and doesn't treat
+  the Action's stats commits as user edits. Replaces third-party stats-card services.
+- 8 new tests (66 total).
+**Confirmed live:** PNG export with Edge; `live-stats` against a real account; `apply --live-stats` dry run.
+**Not yet run live:** the Action itself (runs once you publish with `--live-stats`; trigger it from
+the repo's Actions tab → "GitSkin live stats" → Run workflow). Stats there count public
+contributions only.
 
 ## Phase 6 — Polish & release
 **Work:** example gallery, docs, script tests, Claude Code plugin packaging, licence.
