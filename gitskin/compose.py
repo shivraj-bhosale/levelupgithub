@@ -19,7 +19,8 @@ ASSETS = ("banner", "divider", "skills", "stats", "footer")
 
 LINK_LABELS = {
     "github": "🐙 GitHub", "website": "🌐 Website", "linkedin": "💼 LinkedIn", "x": "🐦 X",
-    "devto": "✍️ DEV", "hashnode": "📝 Hashnode", "youtube": "▶️ YouTube", "email": "✉️ Email",
+    "devto": "✍️ DEV", "hashnode": "📝 Hashnode", "youtube": "▶️ YouTube",
+    "leetcode": "🧩 LeetCode", "email": "✉️ Email",
 }
 
 

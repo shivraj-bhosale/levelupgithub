@@ -75,6 +75,9 @@
         "youtube": {
           "$ref": "#/$defs/url"
         },
+        "leetcode": {
+          "$ref": "#/$defs/url"
+        },
         "email": {
           "type": "string",
           "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"

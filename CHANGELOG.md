@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New `leetcode` link type for `profile.json`, shown as a LeetCode link in the README.
 - README steps rewritten for complete beginners: one path instead of a choice, which folder to
   use, and whether each command goes in the terminal or in Claude.
 - Corrected the plugin instructions: they need the Claude Code command-line tool, and plugin

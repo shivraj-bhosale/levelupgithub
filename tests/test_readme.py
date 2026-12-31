@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 from gitskin import ROOT
-from gitskin.compose import MARKER, compose, md
+from gitskin.compose import LINK_LABELS, MARKER, compose, md
 from gitskin.fetch_user import FetchError, current_streak, fetch, merge
 from gitskin.preview import preview, render_offline
 from gitskin.render import render
@@ -156,6 +156,15 @@ class Compose(unittest.TestCase):
         p = copy.deepcopy(PROFILE)
         p["links"]["email"] = "me@example.com"
         self.assertIn('href="mailto:me@example.com"', compose(THEME, p))
+
+    def test_leetcode_link(self):
+        p = copy.deepcopy(PROFILE)
+        p["links"]["leetcode"] = "https://leetcode.com/u/octo/"
+        self.assertIn('<a href="https://leetcode.com/u/octo/">🧩 LeetCode</a>', compose(THEME, p))
+
+    def test_every_schema_link_has_a_label(self):
+        schema = json.loads((ROOT / "schema" / "profile.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(schema["properties"]["links"]["properties"]), set(LINK_LABELS))
 
 
 class Preview(unittest.TestCase):
