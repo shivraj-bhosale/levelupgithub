@@ -1,79 +1,56 @@
-# Getting started with GitSkin
+# GitSkin by hand: the terminal guide
 
-This guide takes you from nothing to a themed GitHub profile in about 15 minutes. You never
-type a password or token into GitSkin. The GitHub CLI (`gh`) handles your login.
+**New here? Follow the [6 steps in the README](../README.md#decorate-your-profile-in-6-steps)
+instead.** There, Claude does all of this for you. This page is for people who want to run the
+commands themselves, and it has the troubleshooting table.
 
-## 1. Install the tools (once)
+You never type a password or token into GitSkin. The GitHub CLI (`gh`) handles your login.
 
-| Tool | Windows | macOS |
-|---|---|---|
-| Python 3.10+ | https://www.python.org/downloads/ (tick **Add python.exe to PATH**) | `brew install python` |
-| Git | https://git-scm.com | `xcode-select --install` |
-| GitHub CLI | `winget install --id GitHub.cli` | `brew install gh` |
-| Claude Code | https://claude.com/claude-code (needs Claude Pro or Max) | same |
+## 1. Install and download
 
-Open a **new** terminal afterwards so the new tools are found. On macOS/Linux type `python3`
-wherever this guide says `python`.
+Do steps 1 and 2 of the README: install the tools and download GitSkin into your home folder.
 
-## 2. Get GitSkin
+## 2. Open a terminal in the GitSkin folder
 
-Either clone the repo and open the folder in Claude Code:
-
-```powershell
-git clone https://github.com/shivraj-bhosale/levelupgithub.git
-```
-
-or install it as a Claude Code plugin and use it from any folder:
+Every `python -m gitskin …` command on this page only works inside the `levelupgithub` folder:
 
 ```
-/plugin marketplace add shivraj-bhosale/levelupgithub
-/plugin install gitskin@gitskin
+cd ~/levelupgithub
 ```
 
-With the plugin, your themes, `profile.json` and backups are kept in the folder you run Claude
-Code in. The examples below use `python -m gitskin` (inside the repo); the slash commands handle
-the plugin case for you.
+On macOS/Linux type `python3` wherever this page says `python`.
 
 ## 3. Set up (once)
 
-The easy way: in Claude Code run `/gitskin-setup`. Claude does this whole step with you — checks
-your tools, walks you through the GitHub login, creates the profile repo after asking, and fills
-`profile.json`. Prefer to do it yourself? Here's what it runs:
-
-```powershell
+```
 gh auth login
 ```
 
-Choose **GitHub.com → HTTPS → Login with a web browser**. Then give GitSkin permission to set
-your bio and status, and create the special profile repo GitHub shows on your profile page:
+Choose **GitHub.com → HTTPS → Login with a web browser**. Next, let GitSkin set your bio and
+status, and create the special repo whose README GitHub shows on your profile page:
 
-```powershell
+```
 gh auth refresh -s user
 ```
-
-```powershell
+```
 gh repo create <your-username> --public --add-readme
 ```
 
-Check everything:
+Check everything, then collect your public GitHub data into `profile.json`:
 
-```powershell
+```
 python -m gitskin check
 ```
-
-### Your details
-
-```powershell
+```
 python -m gitskin fetch-user
 ```
 
-This reads your public GitHub data into `profile.json` (it only reads; it changes nothing).
-Open `profile.json` and adjust `role`, `skills`, `about` and `learning`. It's git-ignored and
-stays on your machine.
+Open `profile.json` in a text editor and adjust `role`, `skills`, `about` and `learning`. It stays
+on your computer.
 
 ## 4. Design a theme
 
-In Claude Code:
+In Claude, with the `levelupgithub` folder open (README step 3):
 
 ```
 /theme a cozy pixel-art forest with fireflies
@@ -114,6 +91,8 @@ GitHub doesn't let apps upload these, so `extras/UPLOAD.md` lists the clicks.
 
 | Problem | Fix |
 |---|---|
+| `/theme` doesn't appear in Claude | The wrong folder is open. Open the `levelupgithub` folder itself (README step 3). |
+| `No module named gitskin` | Your terminal is in another folder. Run `cd ~/levelupgithub` first. |
 | `gh` / `python` not found | Open a new terminal after installing; on Windows re-run the installer with "Add to PATH". |
 | `Scope "user" missing` | `gh auth refresh -s user` (opens your browser). |
 | `profile repo not found` | `gh repo create <your-username> --public --add-readme`. |

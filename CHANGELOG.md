@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- README steps rewritten for complete beginners: one path instead of a choice, which folder to
+  use, and whether each command goes in the terminal or in Claude.
+- Corrected the plugin instructions: they need the Claude Code command-line tool, and plugin
+  commands are named `/gitskin:theme` etc. Moved to the developer section.
+
 ## 1.0.1 — easier for newcomers
 - README rewritten as "Decorate your profile in 5 steps", with a screenshot of a full example
   profile; developer details moved to the end.

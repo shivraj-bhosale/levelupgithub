@@ -16,100 +16,100 @@ code — Claude runs the commands and explains each step. Setup takes about 15 m
 
 ---
 
-## Decorate your profile in 5 steps
+## Decorate your profile in 6 steps
 
-### 1. Install the tools (once)
+**You'll type in two places.** Each step below says which one:
 
-| Tool | Windows | macOS |
+| Place | What it is | How to open it |
 |---|---|---|
-| **Python 3.10+** | [python.org/downloads](https://www.python.org/downloads/) — tick **"Add python.exe to PATH"** | `brew install python` |
-| **Git** | [git-scm.com](https://git-scm.com) | `xcode-select --install` |
-| **GitHub CLI** (`gh`) | `winget install --id GitHub.cli` | `brew install gh` |
-| **Claude Code** | [claude.com/claude-code](https://claude.com/claude-code) (desktop app or CLI) | same |
+| 🖥️ **Terminal** | A window where you paste commands. Used only in steps 1, 2 and 4. | **Windows:** Start menu → type `PowerShell` → Enter. **Mac:** Cmd + Space → type `Terminal` → Enter. |
+| 💬 **Claude** | The message box in the Claude desktop app, where you chat. | Open the Claude app → click the **Code** tab. |
 
-Close and reopen your terminal afterwards so the new tools are found.
+### 1. Install four things (once)
 
-### 2. Get GitSkin
+| Install | Windows | Mac |
+|---|---|---|
+| **Claude desktop app** (sign in with your Pro or Max account) | [claude.com/download](https://claude.com/download) | same |
+| **Python** 3.10 or newer | [python.org/downloads](https://www.python.org/downloads/). In the installer, tick **"Add python.exe to PATH"** | same link |
+| **Git** | [git-scm.com](https://git-scm.com), keep all the default options | 🖥️ Terminal: `xcode-select --install` |
+| **GitHub CLI** (lets Claude reach your GitHub) | [cli.github.com](https://cli.github.com) | same link |
 
-Pick one:
+Then **close the Claude app and any terminal, and open them again**, so they notice the new tools.
 
-- **Plugin** (works from any folder — your files stay in that folder). In Claude Code:
-  ```
-  /plugin marketplace add shivraj-bhosale/levelupgithub
-  /plugin install gitskin@gitskin
-  ```
-- **Clone** the repo and open the `levelupgithub` folder in Claude Code:
-  ```powershell
-  git clone https://github.com/shivraj-bhosale/levelupgithub.git
-  ```
+### 2. Download GitSkin
 
-### 3. Set up (once)
+🖥️ **In the terminal**, paste these two lines one at a time and press Enter after each. You can
+open the terminal in any folder; the first line takes you to your home folder.
 
-In Claude Code:
+```
+cd ~
+```
+```
+git clone https://github.com/shivraj-bhosale/levelupgithub.git
+```
+
+You now have a folder called **`levelupgithub`** in your home folder:
+`C:\Users\<your name>\levelupgithub` on Windows, `/Users/<your name>/levelupgithub` on Mac.
+
+### 3. Open that folder in Claude
+
+1. Open the Claude desktop app and click the **Code** tab.
+2. Next to the message box, make sure **Local** is selected (it means "on this computer").
+3. Click the folder button beside it, choose **Open folder…**, and pick the **`levelupgithub`** folder.
+
+💬 The message box is where you type everything from now on. To check you're in the right
+folder, type `/theme`: GitSkin's commands should appear in the list.
+
+### 4. Set up your details (once)
+
+💬 **In Claude**, type this and press Enter:
 
 ```
 /gitskin-setup
 ```
 
-Claude checks your tools, helps you log in to GitHub, creates your profile repo (after asking),
-and fills `profile.json` with your name, skills and projects, then asks you for what GitHub
-can't know (your role, what you're learning, a few "about me" lines). `profile.json` stays on
-your computer.
+Claude checks your tools, creates your profile repo (it asks first), collects your name, skills and
+projects from GitHub, and asks a few questions about you. When Claude wants to run a command,
+the app may ask for permission; read it and click allow.
 
-<details><summary>Doing it by hand instead</summary>
+**Claude will ask you to log in to GitHub yourself**, because only you should do that. When it does,
+paste the command it gives you in the 🖥️ **terminal**, follow the browser page that opens, then
+go back to Claude and type `done`.
 
-```powershell
-gh auth login
-```
-```powershell
-gh auth refresh -s user
-```
-```powershell
-gh repo create <your-username> --public --add-readme
-```
-```powershell
-python -m gitskin check
-```
-```powershell
-python -m gitskin fetch-user
-```
+### 5. Design your theme
 
-- `gh auth login`: log in (GitHub.com → HTTPS → Login with a web browser).
-- `-s user`: lets GitSkin set your bio and status.
-- `gh repo create`: the special repo `<username>/<username>`, whose README GitHub shows on your profile.
-- `check`: every line should be ✔ (or a "how to fix" hint).
-- `fetch-user`: fills `profile.json`; then edit it to adjust your role, skills and "about" lines.
-
-On macOS/Linux type `python3` instead of `python`.
-</details>
-
-### 4. Design your theme
+💬 **In Claude**, type `/theme` followed by any idea you like:
 
 ```
 /theme a cozy pixel-art forest with fireflies
 ```
 
-Claude designs the palette, fonts and copy, draws the banner and builds everything into
-`themes/<name>/`. Open **`themes/<name>/readme-preview.html`** in your browser: that's your profile
-exactly as GitHub will show it, with a Dark/Light switch.
+When it's finished, Claude tells you the **theme's name** (for example `pixel-forest`) and where the
+preview is. Open the `levelupgithub` folder, then `themes`, then your theme's folder, and
+double-click **`readme-preview.html`**. That's how your profile will look on GitHub.
 
-Not quite right? `/theme-tweak <name> warmer colours and less motion`.
-
-### 5. Publish it
+Want changes? Use your theme's name and say what to change:
 
 ```
-/theme-apply <name>
+/theme-tweak pixel-forest warmer colours and less motion
 ```
 
-Claude first shows exactly what will change (files, bio, status) and asks you. After your
-"yes" it saves a backup of your current profile, then publishes. Visit
-`https://github.com/<your-username>` to see it.
+### 6. Publish it
 
-Changed your mind? `/theme-revert` puts everything back exactly as it was.
+💬 **In Claude**, with your theme's name:
+
+```
+/theme-apply pixel-forest
+```
+
+Claude shows exactly what will change and waits. Nothing is published until you answer **yes**.
+It backs up your current profile first. Then open `https://github.com/<your-username>` to see it. 🎉
+
+Changed your mind? Type `/theme-revert` in Claude to put everything back as it was.
 
 ### Optional extras
 
-- **Matching avatar and repo images:** `/theme-extras <name>` makes a themed profile picture and
+- **Matching avatar and repo images:** `/theme-extras pixel-forest` makes a themed profile picture and
   preview cards for your repos, with step-by-step upload instructions (GitHub doesn't let apps
   upload these, so that part is a few clicks for you).
 - **Stats that update themselves:** ask Claude to publish with `--live-stats`. A small GitHub
@@ -138,7 +138,11 @@ contributions" is on in your profile settings.
 ## Help
 
 - Longer step-by-step guide with a troubleshooting table: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md)
-- Something failing? Run `python -m gitskin check` (or `/gitskin-setup`) — every problem comes with a "how to fix" line.
+- **`/theme` doesn't appear in Claude?** The wrong folder is open. Repeat step 3 and pick the
+  `levelupgithub` folder itself, not the folder that contains it.
+- **"python", "git" or "gh" not found?** Close and reopen the Claude app and the terminal. Still
+  missing? Install that tool again (step 1).
+- **Anything else?** 💬 Type `/gitskin-setup` in Claude again. It finds the problem and tells you the fix.
 
 ---
 
@@ -166,6 +170,27 @@ library only — nothing to `pip install`.
 | `live-stats <theme.json> --login <you>` | Re-renders only the stats card (what the Action runs) |
 
 Slash commands: `/gitskin-setup`, `/theme`, `/theme-tweak`, `/theme-extras`, `/theme-apply`, `/theme-revert`.
+
+**Install as a plugin instead of cloning** (needs the Claude Code command-line tool). In a terminal:
+
+```
+claude plugin marketplace add shivraj-bhosale/levelupgithub
+claude plugin install gitskin@gitskin
+```
+
+Then start a new Claude Code session in any folder. Your themes, `profile.json` and backups are kept
+in that folder. Plugin commands carry the plugin's name: `/gitskin:theme`, `/gitskin:theme-apply` and so on.
+
+**Set up by hand instead of `/gitskin-setup`**, in a terminal inside the `levelupgithub` folder
+(`python3` on macOS/Linux):
+
+```
+gh auth login
+gh auth refresh -s user
+gh repo create <your-username> --public --add-readme
+python -m gitskin check
+python -m gitskin fetch-user
+```
 
 **How a theme is built**
 
