@@ -6,7 +6,8 @@
 READ-ONLY on GitHub: one GraphQL query about the logged-in user. Nothing is changed.
 
 Merge rules, so your own edits survive a re-fetch:
-- always refreshed from GitHub: login, stats, projects
+- always refreshed from GitHub: login, stats, projects (without the <login>/<login> profile repo)
+- kept per project: a description already in profile.json (delete it there to take GitHub's again)
 - kept if you already set them: name, role, learning, about, skills, links (missing links are added)
 """
 
@@ -90,7 +91,9 @@ def from_github(viewer: dict, today: dt.date) -> dict:
         links["x"] = f"https://x.com/{viewer['twitterUsername']}"
 
     projects = []
-    for r in repos[:6]:
+    # the <login>/<login> repo only holds the profile README, so it is not a project
+    featured = [r for r in repos if r["name"].lower() != viewer["login"].lower()]
+    for r in featured[:6]:
         p = {"name": r["name"], "url": r["url"], "stars": r["stargazerCount"]}
         if r.get("description"):
             p["description"] = r["description"][:300]
@@ -121,6 +124,8 @@ def merge(existing: dict, fetched: dict) -> dict:
     out = dict(existing)
     for key in ("login", "stats", "projects"):
         out[key] = fetched[key]
+    own = {p["url"]: p["description"] for p in existing.get("projects", []) if p.get("description")}
+    out["projects"] = [{**p, "description": own[p["url"]]} if p["url"] in own else p for p in fetched["projects"]]
     for key in ("name", "role", "skills", "location"):
         if not out.get(key) and fetched.get(key):
             out[key] = fetched[key]

@@ -85,6 +85,21 @@ class FetchUser(unittest.TestCase):
         self.assertEqual(profile["stats"]["commits"], 812)
         self.assertEqual(profile["login"], "octo-tester")
 
+    def test_profile_repo_is_not_a_project(self):
+        repos = [{"name": n, "description": None, "url": f"https://github.com/octo-tester/{n}", "stargazerCount": 0,
+                  "primaryLanguage": None} for n in ("Octo-Tester", "app")]
+        profile, _ = fetch(self.tmp / "p.json", gh=fake_gh(fake_viewer(repositories={"nodes": repos})), today=TODAY)
+        self.assertEqual([p["name"] for p in profile["projects"]], ["app"])
+
+    def test_refetch_keeps_your_project_descriptions(self):
+        mine = copy.deepcopy(PROFILE)
+        mine["projects"] = [{"name": "big", "url": "https://github.com/octo-tester/big", "stars": 1, "description": "My words"}]
+        (self.tmp / "profile.json").write_text(json.dumps(mine), encoding="utf-8")
+        profile, _ = fetch(self.tmp / "profile.json", gh=fake_gh(fake_viewer()), today=TODAY)
+        self.assertEqual(profile["projects"][0]["description"], "My words")
+        self.assertEqual(profile["projects"][0]["stars"], 90)
+        self.assertNotIn("description", profile["projects"][1])
+
     def test_no_bio_no_repos(self):
         profile, _ = fetch(self.tmp / "p.json", gh=fake_gh(fake_viewer(bio=None, name=None, repositories={"nodes": []})), today=TODAY)
         self.assertEqual(profile["name"], "octo-tester")

@@ -58,7 +58,7 @@ def compose(theme: dict, profile: dict) -> str:
             phrase = phrase.replace("{learning}", learning)
         about.append(phrase)
 
-    banner_alt = f"Hi, I'm {profile['name']} — {profile['role']}"
+    banner_alt = f"Hi, I'm {profile['name']}, {profile['role']}"
     parts = [
         f"{MARKER} · theme: {theme['name']} · edit the theme, not this file -->",
         f'<div align="center">\n\n{picture("banner", banner_alt)}\n\n'
@@ -87,7 +87,7 @@ def compose(theme: dict, profile: dict) -> str:
         lines = []
         for p in projects:
             meta = " · ".join(x for x in (p.get("language", ""), f"⭐ {p['stars']:,}") if x)
-            desc = f" — {md(p['description'])}" if p.get("description") else ""
+            desc = f" {md(p['description'])}" if p.get("description") else ""
             lines.append(f"- **[{md(p['name'])}]({p['url']})**{desc} <sub>{meta}</sub>")
         parts += [divider, f"## {md(titles.get('projects', 'Projects'))}\n\n" + "\n".join(lines)]
 

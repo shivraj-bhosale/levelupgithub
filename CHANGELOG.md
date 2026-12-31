@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- `fetch-user` no longer lists the `<login>/<login>` profile repo as a project, and keeps project
+  descriptions you edited in `profile.json`.
+- Project lines in the README no longer put a dash before the description.
 - New `leetcode` link type for `profile.json`, shown as a LeetCode link in the README.
 - README steps rewritten for complete beginners: one path instead of a choice, which folder to
   use, and whether each command goes in the terminal or in Claude.

@@ -5,7 +5,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
-  <img src="./assets/banner-dark.svg" alt="Hi, I'm Alex — Java Developer" width="100%">
+  <img src="./assets/banner-dark.svg" alt="Hi, I'm Alex, Java Developer" width="100%">
 </picture>
 
 ### Writing code while the city sleeps.
@@ -71,9 +71,9 @@
 
 ## Little Projects
 
-- **[order-service](https://github.com/your-username/order-service)** — Spring Boot microservice for order processing with Kafka events. <sub>Java · ⭐ 128</sub>
-- **[k8s-playground](https://github.com/your-username/k8s-playground)** — Notes and manifests from learning Kubernetes. <sub>Shell · ⭐ 54</sub>
-- **[budget-ui](https://github.com/your-username/budget-ui)** — React dashboard for personal budgets. <sub>TypeScript · ⭐ 21</sub>
+- **[order-service](https://github.com/your-username/order-service)** Spring Boot microservice for order processing with Kafka events. <sub>Java · ⭐ 128</sub>
+- **[k8s-playground](https://github.com/your-username/k8s-playground)** Notes and manifests from learning Kubernetes. <sub>Shell · ⭐ 54</sub>
+- **[budget-ui](https://github.com/your-username/budget-ui)** React dashboard for personal budgets. <sub>TypeScript · ⭐ 21</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
